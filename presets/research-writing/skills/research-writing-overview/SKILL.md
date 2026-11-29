@@ -93,6 +93,7 @@ description: 科研写作模式总览与路由。把「选题 → 文献检索 �
 - 纪年与数字里的零写「零」，不写 `〇`：`一九二〇年` / `一九二O年` 在楷体下都是裸圆环，读者读成英文字母、检索也匹配不到；写 `一九二零年` 或整篇改阿拉伯数字，两者不要混用。用 `scripts/numeral_lint.py` 查，别靠肉眼。
 - 标题、表题、图题、表格单元格一律不设置 `keepNext`/`keepLines`/`pageBreakBefore`（会显示黑色方块）；孤行标题用显式分页符。
 - 目录顺序：先把 `TOC 1/2/3` **样式**改成 10.5 pt/单倍行距/段前段后 0/黑色/无下划线，再 `TOC.Update()`，再 `Unlink()` 转静态，最后删 `_Toc*` 书签。反过来（先更新、再逐段改字号行距）会让分页变化而页码不跟着重算，目录页码整体差 1 页。只删 `_Toc*`，`_Ref*` 要留给交叉引用。
+- 目录必须**黑色无下划线**，而 `Unlink()` 之后每条 run 上仍挂着蓝色字符样式 `Hyperlink`（`0000FF`），它压过 `TOC 1/2/3` 段落样式，所以光改样式改不掉蓝色。删完 `_Toc*` 后跑 `scripts/docx_toc_black.py`（只动目录段，不碰正文超链接），`--check` 退出码 0 再导 PDF；之后再更新目录，蓝色会被重新挂回来。
 - 正文 `[n]` 必须是交叉引用，而且编号要能自己跟着变：参考文献第 *n* 条写成 `[` + `SEQ _refnum \* ARABIC` + `]` 并套隐藏书签 `_Ref<n>`，正文 `[n]` 写成 `[` + `REF _Ref<n> \h` + `]`。构建后跑 `scripts/docx_cite_xref.py`（默认 `--style reffield`），Word 里 `Fields.Update()` 两次；作者再插一条文献、全选 F9，后面编号与正文引用一起后移。`--check` 应报“未链接 0 / 断链 0”，且 REF 域数 = 引用处数字个数、SEQ 域数 = 文献条数。做法、验收与边界见 [`references/citation-crossref-docx.md`](references/citation-crossref-docx.md)。
 
 完整规格、构建流程、验收清单与故障表都在上述 reference 里；排完版先过一遍验收清单再交付。英文版用 Times New Roman 12 pt、首行缩进 0.5 英寸，TOC 同样按“更新 → 转静态 → 删书签”处理；详见 reference 第 10 节。
@@ -109,4 +110,5 @@ description: 科研写作模式总览与路由。把「选题 → 文献检索 �
 - [ ] `docx_three_line_table.py --check` 退出码 0：无 `tblStyle`/`tblLook`/`tblPrEx`，顶/底 1.5 pt、栏目线 0.75 pt，其余边框为 `none`
 - [ ] 三线表这一步在 Word 更新目录之前完成；交付 PDF 由收尾后的成品只读导出，导完 `--check` 仍退出码 0
 - [ ] `docx_cite_xref.py --check` 报“未链接 0 / 断链 0”，REF 域数 = 引用处数字个数、SEQ 域数 = 文献条数；PDF 里点 `[n]` 能跳到对应文献条目
+- [ ] `docx_toc_black.py --check` 退出码 0：目录区没有非黑 run；PDF 目录页渲染不出蓝色
 - [ ] 在 Word 里插入一条文献、全选 F9 后，后续编号与正文引用一起后移（自动重编号成立）

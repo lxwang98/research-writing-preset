@@ -88,7 +88,18 @@ python <预设>/research-writing-overview/scripts/docx_cite_xref.py output/thesi
 
 默认 `--style reffield`：文献表条目写成 `SEQ _refnum` 域（套隐藏书签 `_Ref<n>`），正文 `[n]` 写成 `REF _Ref<n> \h` 域。加完文献在 Word 里 `Ctrl+A` + `F9`（或更新域两次），后面编号与正文引用一起后移。第二条命令应报"未链接 0 / 断链 0"，并给出 REF 域数（= 引用处数字个数）与 SEQ 域数（= 文献条数）。文献表标题不是"参考文献"时加 `--ref-heading`。版式已定稿、不需要自动重编号时用 `--style hyperlink`（静态内部超链接，蓝色下划线）。脚本不改字号、行距、缩进；M1/M3 生成后都能跑。
 
-配合 Word 的收尾顺序：更新目录 → 转静态 → **只删 `_Toc*` 书签**，`_Ref*` 必须保留，否则链接会变成"错误！未定义书签"。做法、验收命令与已知边界见 `research-writing-overview/references/citation-crossref-docx.md`。
+配合 Word 的收尾顺序：更新目录 → 转静态 → **只删 `_Toc*` 书签**，`_Ref*` 必须保留，否则链接会变成"错误！未定义书签"。
+
+## 目录必须黑色
+
+`Unlink()` 只拆目录域，每条 run 上的字符样式 `Hyperlink`（`0000FF`）还在，而字符样式优先级高于 `TOC 1/2/3` 段落样式 —— 只改段落样式的颜色，目录在 Word 与导出的 PDF 里仍是蓝的。
+
+```powershell
+python <预设>/research-writing-overview/scripts/docx_toc_black.py output/thesis.docx -o output/thesis_black.docx
+python <预设>/research-writing-overview/scripts/docx_toc_black.py output/thesis_black.docx --check
+```
+
+只处理目录段（样式名含 `TOC`/`目录`，或「标题……页码」的引导点行），正文里的超链接不动；`--check` 有残留则退出码 1。跑在「删 `_Toc*` 之后、导出 PDF 之前」；之后再更新目录，蓝色会被重新挂回来。做法、验收命令与已知边界见 `research-writing-overview/references/citation-crossref-docx.md`。
 
 纪年与数字同样在交稿前扫一遍：
 

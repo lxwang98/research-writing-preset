@@ -149,7 +149,8 @@ research-writing-preset/
    ├─ skills/research-writing-overview/scripts/
    │  ├─ numeral_lint.py              # 纪年/数字体检：〇、○、全角数字、纪年混用
    │  ├─ docx_three_line_table.py     # 表格改三线表：顶/底同粗、栏目线更细
-   │  └─ docx_cite_xref.py            # 正文 [n] 与参考文献建立交叉引用（编号自动重排）
+   │  ├─ docx_cite_xref.py            # 正文 [n] 与参考文献建立交叉引用（编号自动重排）
+   │  └─ docx_toc_black.py            # 目录强制黑色：摘掉蓝色 Hyperlink 字符样式
    ├─ SOURCES.md                      # 每个技能的上游仓库、许可证与用途
    └─ LICENSES/<owner>__<repo>.txt    # 上游许可原文
 ```
@@ -160,19 +161,21 @@ research-writing-preset/
 
 ## 排版体检脚本
 
-排版规范里有三类错误光靠人设约束拦不住，所以做成了脚本（`presets/research-writing/skills/research-writing-overview/scripts/`）：
+排版规范里有四类错误光靠人设约束拦不住，所以做成了脚本（`presets/research-writing/skills/research-writing-overview/scripts/`）：
 
 - **纪年写成 `一九二O年`**。根因不是模型把「零」打错，而是它选了 U+3007「〇」——楷体下就是一个裸圆环，和拉丁大写 O 无法区分。`numeral_lint.py` 扫 `〇`(U+3007)、`○`(U+25CB)、`◯`(U+25EF)、汉字数字旁的拉丁 O、全角数字，并提示汉字纪年与阿拉伯纪年混用；`--fix` 把 `〇`/`○` 换成「零」，另存 `*_fixed`，不动原件。
 - **表格不是三线表**。默认样式（`Table Grid`）会给表格加上满格网格和竖线，期刊与学位论文都要三线表：顶线与底线同粗、栏目线更细、其余边框去掉。`docx_three_line_table.py` 删 `tblStyle`/`tblLook`、逐行删 `tblPrEx`、逐单元格写 `tcBorders`（默认 1.5 pt / 0.75 pt，`--thick`/`--thin` 可改），1×1 排版外层表自动跳过；`--check` 不合规退出码 1。
   这里踩过的坑值得记一笔：Word 会在**更新域或保存时**按默认表样式重刷边框，把三线表变回 0.5 pt 全网格。触发点有三个——`none` 边写了非法的 `w:sz="0"`（整个边框容器被丢弃）、行级 `tblPrEx/tblBorders` 覆盖表级设置、残留 `w:tblLook` 触发条件格式重算。脚本三条都已处理，所以跑过一次脚本的成品，Word 里再按 F9 也不会退回网格。另外**顺序**要对：三线表要在"更新目录"之前跑（改表会改分页，页码是更新目录那一刻的快照），收尾后再 `--check` 复核一次。
 - **目录页码整体差一页**。目录的字号行距如果是在 `TOC.Update()` 之后逐段直接设置的，目录会变短、正文上移，而页码不重算。
   修法是把 `TOC 1/2/3` 三个**样式**改好（10.5 pt、单倍行距、段前段后 0、黑色、无下划线）再更新目录；任何会改分页的动作（改表、改图、改行距）都排在最后一次 `TOC.Update()` 之前。
+- **目录是蓝色带下划线**。`Unlink()` 把目录域转成静态文本，但每条 run 上还挂着字符样式 `Hyperlink`（`0000FF`）——字符样式优先级高于段落样式，所以改 `TOC 1/2/3` 的颜色压不住它，PDF 里目录整页是蓝的。`docx_toc_black.py` 只对目录段（样式名含 `TOC`/`目录`，或「标题……页码」的引导点行）删掉蓝色字符样式、显式写 `w:color 000000` 与 `w:u none`，正文超链接不动；`--check` 有残留则退出码 1。
 - **正文 `[n]` 与文末文献表没有交叉引用**。旧规范第 8 节还要求「`bookmarkStart` 计数为 0」，等于禁止了交叉引用所需的书签。`docx_cite_xref.py` 默认 `--style reffield`：文献条目编号用 `SEQ _refnum` 域 + 隐藏书签 `_Ref<n>`，正文 `[n]`/`[3-5]`/`[6,9]` 用 `REF _Ref<n> \h` 域（版面仍是黑色 `[12]`）。**在 Word 里加一条文献、全选 F9，后面编号和正文引用一起后移**；`--style hyperlink` 是静态备用方案。
 
 ```powershell
 python scripts/numeral_lint.py 稿件.docx
 python scripts/docx_three_line_table.py 稿件.docx --check
 python scripts/docx_cite_xref.py 稿件.docx --check
+python scripts/docx_toc_black.py 稿件.docx --check
 ```
 
 验收口径随之改了：删的是 `_Toc*` 书签，`_Ref*` 必须保留。详见 `presets/research-writing/skills/research-writing-overview/references/citation-crossref-docx.md`。

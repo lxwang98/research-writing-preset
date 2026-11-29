@@ -135,7 +135,8 @@ Word/WPS 在“显示编辑标记”打开时，会给以下段落画一个**左
 3. 更新整个目录（`TablesOfContents.Item(1).Update()`），让页码按最终排版重算。**这一步必须在样式改完之后**：先更新、再改字号行距，页码会整体差 1 页（实测 49 条目录全错）。
 4. **先转静态，再删书签**：`TablesOfContents.Item(1).Range.Fields.Item(1).Unlink()`。
 5. `Bookmarks.ShowHidden = true`，删除所有 `_Toc*` 书签。
-6. 保存，导出 PDF；检查目录页码仍在、没有“错误！未定义书签”、DOCX 中 `_Toc*` 书签计数为 0（`_Ref*` 交叉引用书签保留，见第 7 节）。
+6. **跑一次黑色检查**：`python <预设>/research-writing-overview/scripts/docx_toc_black.py 论文.docx`。目录条目里每条 run 都挂着字符样式 `Hyperlink`（中文版「超链接」，颜色 `0000FF`），`Unlink()` 只拆域、**不摘这个字符样式**，于是目录在 Word 和 PDF 里还是蓝的；字符样式优先级高于 `TOC 1/2/3` 段落样式，所以第 2 步改段落样式也压不住它。脚本会删掉目录区 run 上的蓝色字符样式并显式写 `w:color 000000` + `w:u none`，只动目录段，不碰正文里的超链接。
+7. 保存，导出 PDF；检查目录页码仍在、没有“错误！未定义书签”、目录全黑、DOCX 中 `_Toc*` 书签计数为 0（`_Ref*` 交叉引用书签保留，见第 7 节）。
 
 顺序里还有一条容易漏的：**任何会改变分页的动作（改字体、改行距、改表格、改图片大小）都要排在最后一次 `TOC.Update()` 之前**。目录页码是“算出来”的快照，不是活链接。
 
@@ -191,7 +192,7 @@ project/
 - [ ] 源码与 DOCX 中 `U+3000` 计数为 0
 - [ ] 源码与 DOCX 中 `U+3007`（〇）、`○`、`◯`、全角数字计数为 0；纪年写作「一九二零」或「1920」，全篇纪年体例统一
 - [ ] 正文没有“35 岁”“HPV 疫苗”这类多余空格；数字+单位保留一个半角空格
-- [ ] 目录页码正确，无“错误！未定义书签”，无蓝色下划线
+- [ ] 目录页码正确，无“错误！未定义书签”，**目录全黑无下划线**（`scripts/docx_toc_black.py --check` 退出码 0）
 - [ ] DOCX 中 `_Toc*` 书签计数为 0（`_Ref*` 交叉引用书签要保留，数量 = 参考文献条数）
 - [ ] 正文 `[n]`/`[n,m]`/`[n-m]` 都能点，指向对应文献条目：REF 域数 = 引用处数字个数、SEQ 域数 = 文献条数、断链为 0（`scripts/docx_cite_xref.py --check` 退出码 0）
 - [ ] 自动编号成立：在 Word 里插入一条文献、全选 F9，后续编号与正文引用一起后移
@@ -206,7 +207,7 @@ project/
 | 中文与数字之间有空方形 | Word 自动间距 + 楷体 | 关闭 `autoSpaceDE`/`autoSpaceDN`，并清理源码空格 |
 | 标题左侧/右侧黑方块 | `_Toc` 书签、`keepNext`、`keepLines` 或 `pageBreakBefore` | 先 unlink TOC 并删 `_Toc*`；再清掉标题/表题/单元格/空段的 keepNext 等属性；分页改手动分页符 |
 | 目录全是“错误！未定义书签” | 删书签时 TOC 域还在 | 重新生成 TOC，先 unlink 再删 |
-| 目录蓝色带下划线 | TOC 超链接样式 | 改 `TOC 1/2/3` 样式：`Font.Color = 0`、`Underline = 0` |
+| 目录蓝色带下划线 | `Unlink()` 只拆域，TOC 每条 run 上还挂着字符样式 `Hyperlink`（`0000FF`）；字符样式压过 `TOC 1/2/3` 段落样式 | 跑 `scripts/docx_toc_black.py`（删字符样式 + 显式 `w:color 000000`/`w:u none`）；只改段落样式不够 |
 | 目录页码整体差 1 页（正文第 4 页被写成 3，或反之） | 页码是 `TOC.Update()` 时的快照：更新之后又改了字号/行距/表格/图片，分页变了 | 把一切会改分页的动作放到最后一次 `TOC.Update()` 之前；TOC 的字号行距改**样式**而不是逐段直接格式化 |
 | 目录页码只错个别条目 | 手工改了标题或插入了不在标题样式里的段落 | 重新 `TOC.Update()`；标题统一用 Heading 1/2 |
 | 表题与表分页 | 表格行允许跨页 / 表题与表分离 | 外层 1×1 无边框表 + 行 `cantSplit`，表题放外层单元格内；不要用 keepNext |
@@ -255,7 +256,7 @@ project/
 
 ## 11. 配套脚本（本技能 `scripts/` 目录）
 
-排版规范里“能查、能改”的部分不靠肉眼，也不靠模型自觉，落成三个脚本，构建前后各跑一次。
+排版规范里“能查、能改”的部分不靠肉眼，也不靠模型自觉，落成四个脚本，构建前后各跑一次。
 
 ### `numeral_lint.py` —— 纪年与数字扫描
 
@@ -294,3 +295,17 @@ reffield 做法：参考文献第 *n* 条改成 `[` + `SEQ _refnum \* ARABIC` �
 `--style hyperlink` 是静态备用：书签 + `w:hyperlink w:anchor`，点得动但编号是死文本，增删文献要重跑脚本。
 
 局限与范围详见 `citation-crossref-docx.md`。
+
+### `docx_toc_black.py` —— 目录强制黑色
+
+```bash
+python scripts/docx_toc_black.py 01-主题.docx          # 输出 01-主题_tocblack.docx
+python scripts/docx_toc_black.py 01-主题.docx -o 定稿.docx
+python scripts/docx_toc_black.py 01-主题.docx --check   # 只体检：目录区还剩几个非黑 run，有剩余则退出码 1
+```
+
+做法：先认目录区（段落样式名以 `TOC`/`目录` 开头，或正文是「标题……页码」的引导点行），再对其中每个 run 删掉指向蓝色字符样式（`Hyperlink`/「超链接」，颜色 `0000FF`）的 `w:rStyle`，显式写 `w:color 000000` 与 `w:u none`。只动目录段，正文里的超链接不受影响。
+
+**为什么非有这一步**：`Unlink()` 把目录域转成静态文本，但每条 run 上的 `Hyperlink` 字符样式仍然留着；字符样式优先级高于 `TOC 1/2/3` 段落样式，所以只改段落样式颜色，目录在 Word 和 PDF 里依旧是蓝的（实测一份 23 页论文的目录页 91 个 span 全为 `0x0000FF`）。
+
+**什么时候跑**：目录 `Unlink()` 并删完 `_Toc*` 之后、导出 PDF 之前。若之后又更新了目录，蓝色会被 Word 重新挂回来，需重跑。
