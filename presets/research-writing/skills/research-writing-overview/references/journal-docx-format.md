@@ -85,8 +85,9 @@ for tag in ("w:autoSpaceDE", "w:autoSpaceDN"):
   1. **`none` 边上写了 `w:sz="0"`**。`w:sz` 的下限是 2，Word 读到 0 会把整个 `tcBorders`/`tblBorders` 当坏数据丢掉，于是按默认样式重刷成 0.5 pt 网格。`none` 只写 `w:val="none"`（加 `space`/`color`）。
   2. **存在行级 `w:tblPrEx`**。Word 保存时会往 `w:trPr` 里写 `tblPrEx/tblBorders`（0.5 pt 全网格），它的优先级高于表级 `tblBorders`，必须逐行删除。
   3. **留着 `w:tblLook`**。带 `firstRow`/banded 条件格式标记时，Word 一保存就把 `insideH`/`insideV` 算回来；删掉 `tblLook` 后再保存，`insideH` 保持 `none`（同一文件对照实验已验证）。
-- **顺序要求**：Word 更新域（`Fields.Update()`）会按默认表样式重刷边框，所以三线表必须放在 Word 收尾**之后**——先更新域、更新目录、删 `_Toc*`、保存，最后跑一次 `scripts/docx_three_line_table.py`，再从这份成品导出 PDF（导出时只读打开、不再保存）。反过来做，交付件里的表一定退回网格。
-- 交付件已按上面这条链跑过以后，作者日后在 Word 里加文献、`Ctrl+A` + F9 不会毁掉三线表（已验证）；只有“重新用 `build_docx.py` 生成、还没跑三线表脚本”的文件才会是网格。
+- **顺序要求**：三线表要跑在 **Word 更新目录之前**。改表会改变行高与分页，表格几何一变，之前算好的目录页码就整体错位（实测差 1 页）。正确链条是「`build_docx.py` → `docx_cite_xref.py` → `docx_three_line_table.py` → Word 里更新域、更新目录、转静态、删 `_Toc*`、保存 → 只读打开导出 PDF」。
+- 三条根因修掉以后，Word 保存与 `F9` 更新域都不会再把三线表刷回网格（逐单元格边框 + 无 `tblStyle`/`tblLook`/`tblPrEx`，实测 `insideH` 保持 `none`）。收尾后再跑一次 `--check` 复核即可：退出码 0 就直接交付；万一你的模板另有强制表样式把它刷回去了，脚本是幂等的，再跑一次再只读导出 PDF 就行。
+- 只有“重新用 `build_docx.py` 生成、还没跑三线表脚本”的文件才会是网格。
 - 不要用文本框拼表；外层 1×1 排版表**不加**三线，脚本会自动跳过 1×1 表。
 - **整表不跨页，不靠 `keepNext`。** 把真正的表格放进一个 1×1 无边框外层表：外层行设 `w:cantSplit`，表题也放在外层单元格内、内层表之前。这样整表（含表题）会一起移到下一页，而不会出现标题左侧的黑方块。
 - 内层表首行设 `w:tblHeader`（万一超长仍可重复表头），每一行设 `w:cantSplit`。
@@ -129,11 +130,13 @@ Word/WPS 在“显示编辑标记”打开时，会给以下段落画一个**左
 正确顺序：
 
 1. 插入 TOC 域，`\o "1-2"`，只收一级、二级标题。
-2. 更新整个目录（`TablesOfContents.Item(1).Update()`）。
-3. 把 `TOC 1` / `TOC 2` 段落设为 10.5 pt、单倍行距、段前段后 0、黑色、无下划线。
+2. **改样式，不改段落**：把 `TOC 1` / `TOC 2` / `TOC 3` 这三个**样式**设为 10.5 pt、单倍行距、段前段后 0、黑色、无下划线（`doc.Styles.Item("TOC 1").Font.Size = 10.5` 之类）。改样式不会让目录变长短，逐段直接设置则会，而目录一变长短，正文就跟着上下移页。
+3. 更新整个目录（`TablesOfContents.Item(1).Update()`），让页码按最终排版重算。**这一步必须在样式改完之后**：先更新、再改字号行距，页码会整体差 1 页（实测 49 条目录全错）。
 4. **先转静态，再删书签**：`TablesOfContents.Item(1).Range.Fields.Item(1).Unlink()`。
 5. `Bookmarks.ShowHidden = true`，删除所有 `_Toc*` 书签。
 6. 保存，导出 PDF；检查目录页码仍在、没有“错误！未定义书签”、DOCX 中 `_Toc*` 书签计数为 0（`_Ref*` 交叉引用书签保留，见第 7 节）。
+
+顺序里还有一条容易漏的：**任何会改变分页的动作（改字体、改行距、改表格、改图片大小）都要排在最后一次 `TOC.Update()` 之前**。目录页码是“算出来”的快照，不是活链接。
 
 代价：目录不再自动更新。正文改动后必须重新生成目录，再重复上述步骤。这是为“无黑块”付出的确定性代价；不要既想自动更新又想没有书签。
 
@@ -155,9 +158,9 @@ project/
 
 1. `python tools/build_docx.py "01-主题.md" refs.json "01-主题.docx"`
 2. `python <预设>/research-writing-overview/scripts/docx_cite_xref.py "01-主题.docx"` —— 默认 `--style reffield`：文献条目变成 `[` + `SEQ` 域 + `]` 并加 `_Ref` 书签，正文 `[n]` 变成 `REF` 域；插入新文献后更新域即自动重编号（说明见 `citation-crossref-docx.md`）。
-3. Word COM 打开 DOCX：`Fields.Update()` 两次（域里是缓存值，不更新就是旧编号），再更新 TOC，按第 6 节转静态、只删 `_Toc*`，保存；`ExportAsFixedFormat(pdf, 17)` 先出一版整册 PDF 备查。
-4. **最后**跑 `python <预设>/research-writing-overview/scripts/docx_three_line_table.py "01-主题.docx"` —— 把 `Table Grid` 网格表改成三线表（顶线=底线 1.5 pt、栏目线 0.75 pt），1×1 排版外层表自动跳过（规范与三个根因见第 5 节）。这一步必须在第 3 步之后。
-5. 用第 4 步的成品**只读**打开 Word 再导一次 PDF（`Documents.Open(path, false, true)`，不 `Save()`），这份 PDF 才是交付件；此时表格线不会再被重刷。
+3. `python <预设>/research-writing-overview/scripts/docx_three_line_table.py "01-主题.docx"` —— 把 `Table Grid` 网格表改成三线表（顶线=底线 1.5 pt、栏目线 0.75 pt），1×1 排版外层表自动跳过（规范与三个根因见第 5 节）。**必须在第 4 步之前跑**：改表会改分页，跑在目录更新之后会让页码整体错位。
+4. Word COM 打开 DOCX：`Fields.Update()` 两次（域里是缓存值，不更新就是旧编号）→ 按第 6 节先改 `TOC 1/2/3` 样式、再更新 TOC、转静态、只删 `_Toc*` → 保存。
+5. 从第 4 步的成品**只读**打开 Word 再导一次 PDF（`Documents.Open(path, false, true)`，不 `Save()`），这份 PDF 才是交付件；导完跑 `docx_three_line_table.py --check` 复核一次。
 6. `python tools/merge_pdfs.py` 合并各分册，写入一级书签。
 7. 用 PyMuPDF 渲染 2–3 页抽查：摘要页、表格页、参考文献页；再点名抽查几条 `[n]`，看链接是否跳到对应文献条目。
 
@@ -168,7 +171,7 @@ project/
 - `autoSpaceDE`/`autoSpaceDN` 置 0；
 - 标题/正文/表格/参考文献样式；
 - `[[key]]` 编号与 GB/T 7714 参考文献表；
-- 表格按三线表写（逐单元格 `tcBorders`，`none` 边不写 `sz`，删 `tblStyle`/`tblLook`/`tblPrEx`），并且**在 Word 更新域之后**再跑一次 `scripts/docx_three_line_table.py` 收口；构建期直接写边框的版本会被 Word 重刷（见第 5 节）。
+- 表格按三线表写（逐单元格 `tcBorders`，`none` 边不写 `sz`，删 `tblStyle`/`tblLook`/`tblPrEx`）；构建期写完仍要在 Word 收尾**之前**跑一次 `scripts/docx_three_line_table.py`，保证表格几何在算目录页码时已定稿（见第 5 节）。
 - 正文引用与参考文献条目的交叉引用，优先构建后跑 `scripts/docx_cite_xref.py`（REF/SEQ 域，编号自动跟随）；纯版式需求才退回 `--style hyperlink`；
 - 表格 1×1 无边框外层表 + 内层三线表，`cantSplit`、`tblHeader`、列宽按内容分配；
 - 标题/表题/图题/单元格不写 `keepNext`/`keepLines`/`pageBreakBefore`；孤行标题用 `<!-- pagebreak -->` 手动分页；
@@ -181,7 +184,8 @@ project/
 - [ ] 标题 18 pt，英文标题 14 pt，H1 14 pt，H2 12 pt
 - [ ] 表格 10.5 pt，整表不跨页（1×1 外层表 + `cantSplit`），表题在上、来源在下
 - [ ] 表格是三线表：无 `tblStyle`（尤其 `Table Grid`）、无 `tblLook`、无行级 `tblPrEx`，顶线=底线 1.5 pt、栏目线 0.75 pt，`insideH`/`insideV`/`left`/`right` 均为 `none`（`scripts/docx_three_line_table.py --check` 输出里 `tblPrEx 0 行` 且退出码 0）
-- [ ] 三线表这一步发生在 Word 更新域、删 `_Toc*`、保存**之后**；交付 PDF 由这份成品只读导出（不在 Word 里再保存）
+- [ ] 三线表这一步发生在 Word 更新目录、删 `_Toc*` **之前**；交付 PDF 由收尾后的成品只读导出（不在 Word 里再保存），导完 `--check` 复核仍退出码 0
+- [ ] 目录页码与正文实际页码逐条一致（不是“整体差 1 页”）；`TOC 1/2/3` 的 10.5 pt、单倍行距是改**样式**得来的，不是逐段直接格式化
 - [ ] 参考文献 10.5 pt、悬挂缩进 24 pt、左对齐
 - [ ] 源码与 DOCX 中 `U+3000` 计数为 0
 - [ ] 源码与 DOCX 中 `U+3007`（〇）、`○`、`◯`、全角数字计数为 0；纪年写作「一九二零」或「1920」，全篇纪年体例统一
@@ -201,15 +205,17 @@ project/
 | 中文与数字之间有空方形 | Word 自动间距 + 楷体 | 关闭 `autoSpaceDE`/`autoSpaceDN`，并清理源码空格 |
 | 标题左侧/右侧黑方块 | `_Toc` 书签、`keepNext`、`keepLines` 或 `pageBreakBefore` | 先 unlink TOC 并删 `_Toc*`；再清掉标题/表题/单元格/空段的 keepNext 等属性；分页改手动分页符 |
 | 目录全是“错误！未定义书签” | 删书签时 TOC 域还在 | 重新生成 TOC，先 unlink 再删 |
-| 目录蓝色带下划线 | TOC 超链接样式 | 设 `Font.Color = auto`、`Underline = none` |
+| 目录蓝色带下划线 | TOC 超链接样式 | 改 `TOC 1/2/3` 样式：`Font.Color = 0`、`Underline = 0` |
+| 目录页码整体差 1 页（正文第 4 页被写成 3，或反之） | 页码是 `TOC.Update()` 时的快照：更新之后又改了字号/行距/表格/图片，分页变了 | 把一切会改分页的动作放到最后一次 `TOC.Update()` 之前；TOC 的字号行距改**样式**而不是逐段直接格式化 |
+| 目录页码只错个别条目 | 手工改了标题或插入了不在标题样式里的段落 | 重新 `TOC.Update()`；标题统一用 Heading 1/2 |
 | 表题与表分页 | 表格行允许跨页 / 表题与表分离 | 外层 1×1 无边框表 + 行 `cantSplit`，表题放外层单元格内；不要用 keepNext |
 | 表格被切成两页、只剩一行 | 移除 keepNext 后表格可在行间分页 | 用 1×1 外层表包住整表；若仍放不下，在表前补正文或手动分页 |
 | 表格前大片空白 | 整表被推到下一页 | 可接受；在表前补足正文，或把表移到更合适的位置；不要用 keepNext 硬锁 |
 | 参考文献 URL 字距被拉大 | 段落两端对齐 | 参考文献改左对齐 |
 | “一九二O年”“一九二〇年” | 纪年里的零用了 `U+3007` 〇（或拉丁 O、○ U+25CB） | 源码改「零」；整篇也可改阿拉伯数字，但不要一半汉字一半阿拉伯；跑 `scripts/numeral_lint.py` |
 | 表格是满格网格、有竖线 | 用了 `Table Grid`，或边框容器被 Word 丢掉后按默认样式重刷 | 跑 `scripts/docx_three_line_table.py`：顶/底 1.5 pt、栏目线 0.75 pt、其余 `none` |
-| 三线表“编辑时对、保存后又变网格” | ① `none` 边写了 `w:sz="0"`（非法值，整个边框容器被丢弃）；② 行级 `tblPrEx` 覆盖表级边框；③ 留着 `w:tblLook` 触发重算 | 脚本已同时处理这三条；确认跑的是当前版本，且这一步在 Word 更新域之后 |
-| 三线表跑完、Word 一按 F9 又变网格 | 三线表在更新域之前做，Word 按默认样式重刷了 | 顺序改成“更新域/目录 → 保存 → 三线表 → 只读导出 PDF” |
+| 三线表“编辑时对、保存后又变网格” | ① `none` 边写了 `w:sz="0"`（非法值，整个边框容器被丢弃）；② 行级 `tblPrEx` 覆盖表级边框；③ 留着 `w:tblLook` 触发重算 | 脚本已同时处理这三条；确认跑的是当前版本（`--check` 输出里有 `tblPrEx 0 行`） |
+| 三线表跑完、Word 一按 F9 又变网格 | 文件里还留着 `tblStyle`/`tblLook`/`tblPrEx`，Word 按默认样式重算 | 跑当前版脚本（三条都已处理），再跑 `--check` 复核；实测收尾后 F9 不会掉 |
 | 三线表栏目线跟顶线一样粗 | 表头行没写 `tcBorders/w:bottom`，或把 0.75 写成 1.5 | 栏目线 0.75 pt，顶线/底线 1.5 pt（学校模板另规定时按其值） |
 | 正文 `[12]` 点了不跳转 | 引用是纯文本，没有书签与超链接/域 | 跑 `scripts/docx_cite_xref.py`（默认 `--style reffield`） |
 | 点引用提示“错误！未定义书签” | `_Ref*` 书签被删（例如按旧清单把 `bookmarkStart` 全部清掉），或 REF 指向的书签不存在 | 只删 `_Toc*`，保留 `_Ref*`；断了就重跑脚本 |

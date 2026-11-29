@@ -116,10 +116,10 @@ def add_cite_run(p, bm, cached):
 正确顺序：
 
 1. 构建 DOCX → 跑 `docx_cite_xref.py`（引用）；
-2. Word 里 `Fields.Update()` 两次 → 更新 TOC → 设 10.5 pt/单倍行距/黑色/无下划线 → `Unlink()` → 删 `_Toc*`；
-3. 保存后**再**跑 `docx_three_line_table.py`（表格）——Word 更新域会按默认表样式重刷边框，三线表必须放在这一步之后（见 `journal-docx-format.md` 第 5 节）；
-4. 从这份成品只读打开导出 PDF（不再保存）；
-5. 验收：`_Toc*` = 0，`_Ref*` = 参考文献条数，`REF` 域数 = 引用处数字个数，`SEQ` 域数 = 文献条数。
+2. 跑 `docx_three_line_table.py`（表格）——必须排在更新目录之前：改表会改行高与分页，目录页码是更新那一刻的快照（见 `journal-docx-format.md` 第 5、7 节）；
+3. Word 里改 `TOC 1/2/3` **样式**（10.5 pt/单倍行距/段前段后 0/黑色/无下划线）→ `Fields.Update()` 两次 → 更新 TOC → `Unlink()` → 删 `_Toc*`；
+4. 保存后从这份成品只读打开导出 PDF（不再保存），导完跑一次 `--check` 复核三线表仍合规；
+5. 验收：`_Toc*` = 0，`_Ref*` = 参考文献条数，`REF` 域数 = 引用处数字个数，`SEQ` 域数 = 文献条数，目录页码逐条与正文一致。
 
 ## 6. 验收
 
