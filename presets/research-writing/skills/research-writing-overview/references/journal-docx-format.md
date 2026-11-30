@@ -113,7 +113,28 @@ Word/WPS 在“显示编辑标记”打开时，会给以下段落画一个**左
 3. 图题不锁“与下段同页”；图与图题之间不要插空段。
 4. 不要用 `pageBreakBefore` 制造章节起页，改用手动分页符。
 
-验收时 DOCX 正文 XML 的 `w:keepNext`、`w:keepLines`、`w:pageBreakBefore` 计数都应为 0；这比“PDF 里看不见”可靠。
+验收时 DOCX 正文 XML 的 `w:keepNext`、`w:keepLines`、`w:pageBreakBefore` 计数都应为 0；这比“PDF 里看不见”可靠。用 `scripts/docx_layout_gate.py` 查，别靠肉眼：
+
+```bash
+python scripts/docx_layout_gate.py --pdf out.pdf --md draft/review.md out.docx   # 退出码 0 才导 PDF
+python scripts/docx_layout_gate.py --fix out.docx                                # 已生成的稿子先剥属性
+```
+
+**根因通常不在 reference，而在构建脚本里的一行默认值。** 真实翻车案例：`style_para(p, keep_with_next=True)` 这个小工具被二级标题、三级标题、图片段落三处调用，标题左侧就全带黑方块；改法是把这个参数从签名里删掉，声明式地写成 `pf.keep_with_next = False`，并在 build 收尾时再扫一遍 `w:pPr`：
+
+```python
+for pPr in doc.element.body.iter(qn("w:pPr")):
+    for tag in ("w:keepNext", "w:keepLines", "w:pageBreakBefore"):
+        for el in pPr.findall(qn(tag)):
+            pPr.remove(el)
+```
+
+**去掉属性会立刻暴露孤行标题**（标题掉到页底）。处理顺序是：先剥属性 → 重建 → 用 `--pdf … --md …` 审孤行 → 只给需要的位置插手动分页符 → 重建。两条经验：
+
+- **不要写“发现孤行就自动加分页符”的循环。** 新分页符会把后面的内容整体推移，又造出新的孤行，实测会滚出近空白页（整页填充率 0.1）。
+- 只对**所在页填充率 ≥ 0.75** 的孤行加分页符才划算；填充率低说明这一页本来就短（章末、图表页后），把标题推下去只会多出一页空白。
+
+`docx_layout_gate.py` 的 `--md` 审计给的就是这个填充率（`p12:0.94` 这种），直接照它判断。
 
 ### 图
 

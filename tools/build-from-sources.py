@@ -314,6 +314,13 @@ def main() -> int:
         d = SKILLS_DIR / "research-writing-overview"
         d.mkdir(parents=True, exist_ok=True)
         shutil.copy2(overview, d / "SKILL.md")
+        # 入口技能自带的 references/（DOCX 排版规格）与 scripts/（门禁脚本）放在
+        # tools/overview-files 下，一并复制——否则下一次构建 rmtree 之后它们就没了。
+        extras = Path(__file__).resolve().parent / "overview-files"
+        if extras.is_dir():
+            big_skips += copy_tree(extras, d)
+        else:
+            problems.append("MISSING tools/overview-files（入口技能的 references/scripts 会丢）")
         rows.insert(0, ("research-writing-overview", "(self)", "总览与路由：把科研全流程映射到本预设的具体技能，并给出反编造引用规则", "assets/skill-overview.md"))
 
     # 许可证与来源

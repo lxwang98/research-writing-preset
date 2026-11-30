@@ -92,6 +92,8 @@ description: 科研写作模式总览与路由。把「选题 → 文献检索 �
 - 关闭 `w:autoSpaceDE` / `w:autoSpaceDN`，禁止 `U+3000`；只保留“表 1 ”和数字与单位之间的半角空格。
 - 纪年与数字里的零写「零」，不写 `〇`：`一九二〇年` / `一九二O年` 在楷体下都是裸圆环，读者读成英文字母、检索也匹配不到；写 `一九二零年` 或整篇改阿拉伯数字，两者不要混用。用 `scripts/numeral_lint.py` 查，别靠肉眼。
 - 标题、表题、图题、表格单元格一律不设置 `keepNext`/`keepLines`/`pageBreakBefore`（会显示黑色方块）；孤行标题用显式分页符。
+- **构建脚本里从第一行起就不要写这三项**（`paragraph_format.keep_with_next = True`、`keep_together`、`page_break_before`），也不要给 `style_para()` 之类的小工具留一个默认 `keep_with_next=True` 的参数——它会在几十个标题上悄悄生效。表格整表不跨页靠 1×1 外层表 + `cantSplit`，图与图题之间不留空段，章节起页用 `add_page_break()`。
+- 交付前**必跑** `scripts/docx_layout_gate.py out.docx`（加 `--pdf out.pdf --md 稿件.md` 连孤行标题一起审）：它先 `--fix` 把三类属性从 XML 里剥干净，再验三线表（`none` 边不得带 `w:sz`、无 `tblPrEx`、无 `tblLook`）、验证内容表都套在 1×1 外层表里、验证每个 `REF _Ref<n>` 都指向存在的书签。**退出码 0 才允许导 PDF。**
 - 目录顺序：先把 `TOC 1/2/3` **样式**改成 10.5 pt/单倍行距/段前段后 0/黑色/无下划线，再 `TOC.Update()`，再 `Unlink()` 转静态，最后删 `_Toc*` 书签。反过来（先更新、再逐段改字号行距）会让分页变化而页码不跟着重算，目录页码整体差 1 页。只删 `_Toc*`，`_Ref*` 要留给交叉引用。
 - 目录必须**黑色无下划线**，而 `Unlink()` 之后每条 run 上仍挂着蓝色字符样式 `Hyperlink`（`0000FF`），它压过 `TOC 1/2/3` 段落样式，所以光改样式改不掉蓝色。删完 `_Toc*` 后跑 `scripts/docx_toc_black.py`（只动目录段，不碰正文超链接），`--check` 退出码 0 再导 PDF；之后再更新目录，蓝色会被重新挂回来。
 - 正文 `[n]` 必须是交叉引用，而且编号要能自己跟着变：参考文献第 *n* 条写成 `[` + `SEQ _refnum \* ARABIC` + `]` 并套隐藏书签 `_Ref<n>`，正文 `[n]` 写成 `[` + `REF _Ref<n> \h` + `]`。构建后跑 `scripts/docx_cite_xref.py`（默认 `--style reffield`），Word 里 `Fields.Update()` 两次；作者再插一条文献、全选 F9，后面编号与正文引用一起后移。`--check` 应报“未链接 0 / 断链 0”，且 REF 域数 = 引用处数字个数、SEQ 域数 = 文献条数。做法、验收与边界见 [`references/citation-crossref-docx.md`](references/citation-crossref-docx.md)。
@@ -111,4 +113,5 @@ description: 科研写作模式总览与路由。把「选题 → 文献检索 �
 - [ ] 三线表这一步在 Word 更新目录之前完成；交付 PDF 由收尾后的成品只读导出，导完 `--check` 仍退出码 0
 - [ ] `docx_cite_xref.py --check` 报“未链接 0 / 断链 0”，REF 域数 = 引用处数字个数、SEQ 域数 = 文献条数；PDF 里点 `[n]` 能跳到对应文献条目
 - [ ] `docx_toc_black.py --check` 退出码 0：目录区没有非黑 run；PDF 目录页渲染不出蓝色
+- [ ] `docx_layout_gate.py` 退出码 0：`keepNext`/`keepLines`/`pageBreakBefore` 计数全 0（否则 Word 里标题左侧是黑方块），内容表都套在 1×1 外层表里，无孤行标题
 - [ ] 在 Word 里插入一条文献、全选 F9 后，后续编号与正文引用一起后移（自动重编号成立）
