@@ -146,11 +146,16 @@ research-writing-preset/
 ├─ LICENSE                        # MIT（只覆盖作者原创部分）
 └─ presets/research-writing/
    ├─ skills/<kebab-name>/SKILL.md    # 一层目录一个技能
+   ├─ skills/research-writing-overview/references/
+   │  ├─ journal-docx-format.md       # 中文期刊版 DOCX 排版规范
+   │  ├─ thesis-midterm-docx.md       # 学位论文/中期考核表：表单版式、背景章配图密度、文献图授权
+   │  └─ citation-crossref-docx.md    # 正文 [n] 与文献表的交叉引用做法
    ├─ skills/research-writing-overview/scripts/
    │  ├─ numeral_lint.py              # 纪年/数字体检：〇、○、全角数字、纪年混用
    │  ├─ docx_three_line_table.py     # 表格改三线表：顶/底同粗、栏目线更细
    │  ├─ docx_cite_xref.py            # 正文 [n] 与参考文献建立交叉引用（编号自动重排）
-   │  └─ docx_toc_black.py            # 目录强制黑色：摘掉蓝色 Hyperlink 字符样式
+   │  ├─ docx_toc_black.py            # 目录强制黑色：摘掉蓝色 Hyperlink 字符样式
+   │  └─ docx_layout_gate.py          # 黑方块/三线表/外层表门禁
    ├─ SOURCES.md                      # 每个技能的上游仓库、许可证与用途
    └─ LICENSES/<owner>__<repo>.txt    # 上游许可原文
 ```

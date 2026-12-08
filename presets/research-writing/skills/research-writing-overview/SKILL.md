@@ -35,6 +35,7 @@ description: 科研写作模式总览与路由。把「选题 → 文献检索 �
 | 引用核验 | 查假引用、缺 DOI、BibTeX 冲突 | `citation-verifier`、`claim-source-verification` | `reference-audit-guide`、`fetch-bib` |
 | 图表 | 配图规划、期刊图规范 | `figure-planner`、`nature-figure` | `figure-style` |
 | 排版交付 | 中文期刊版 DOCX、目录、表格、字体字号 | `research-writing-overview` 的 `journal-docx-format` reference | `chinese-thesis-workbench`（学校模板优先）、`office-docx` |
+| 学位论文/中期考核表 | 表单版式、背景章配图密度、文献图授权、进展表与计划章 | `research-writing-overview` 的 `thesis-midterm-docx` reference | `chinese-thesis-workbench`、`office-docx` |
 | 投稿 | 选刊、cover letter、格式审计 | `nature-portfolio-playbook`、`submission-audit` | `venue-templates`、`journal-adapt-writing` |
 | 审稿与返修 | 写审稿意见、回复审稿人 | `paper-review-pipeline`、`rebuttal-response` | `manuscript-review`、`journal-paper-review`、`peer-review-kdense`、`review-paper` |
 | 汇报答辩 | 组会/答辩 PPT | `academic-presentations` | `conference-paper-writing` |
@@ -99,6 +100,15 @@ description: 科研写作模式总览与路由。把「选题 → 文献检索 �
 - 正文 `[n]` 必须是交叉引用，而且编号要能自己跟着变：参考文献第 *n* 条写成 `[` + `SEQ _refnum \* ARABIC` + `]` 并套隐藏书签 `_Ref<n>`，正文 `[n]` 写成 `[` + `REF _Ref<n> \h` + `]`。构建后跑 `scripts/docx_cite_xref.py`（默认 `--style reffield`），Word 里 `Fields.Update()` 两次；作者再插一条文献、全选 F9，后面编号与正文引用一起后移。`--check` 应报“未链接 0 / 断链 0”，且 REF 域数 = 引用处数字个数、SEQ 域数 = 文献条数。做法、验收与边界见 [`references/citation-crossref-docx.md`](references/citation-crossref-docx.md)。
 
 完整规格、构建流程、验收清单与故障表都在上述 reference 里；排完版先过一遍验收清单再交付。英文版用 Times New Roman 12 pt、首行缩进 0.5 英寸，TOC 同样按“更新 → 转静态 → 删书签”处理；详见 reference 第 10 节。
+
+## 6.5 学位论文与中期考核表
+
+学校模板优先；没有模板（或模板只给字段不给规格）时按 [`references/thesis-midterm-docx.md`](references/thesis-midterm-docx.md) 执行。四条最容易返工的点：
+
+- **表单类文档不是论文**：封面信息表不加竖线、每个（一）起新页、写不出的章节保留标题加一句说明、意见页留 12–13 cm 书写框。
+- **背景章的图是硬指标**：中期报告 ≥10 张原文献图，学位论文绪论 ≥15 张（20 张更好）；每图旁必须有论断句，每图在正文至少被引用一次。
+- **文献图必须原图 + 可查许可**：先查 Europe PMC 的 license，CC BY / CC BY-NC 可用，出版商版权不可用；Springer Nature 与 BMC 走 `media.springernature.com` 直链；图注写“这张图里有什么”而不是照抄原图题，并标“引自 文献[n]，许可”。
+- **编号不许手写**：表、图、公式在构建脚本里维护 `TABLES`/`FIGS` 字典，正文只写引用键，插入新图表后渲染时自动重排；交付前查“图注数 = 图片数、表题数 = 表格数、最大编号 = 引用最大编号”。
 
 ## 7. 质量门（交付前逐项过）
 
