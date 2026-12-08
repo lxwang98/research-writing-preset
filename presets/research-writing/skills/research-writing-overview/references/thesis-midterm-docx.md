@@ -157,13 +157,59 @@ GET https://www.ebi.ac.uk/europepmc/webservices/rest/search
 | 现象 | 原因 | 处理 |
 |---|---|---|
 | 正文出现方框 `□` | 全角空格 U+3000 落在宋体/黑体缺字位 | 全篇禁止 U+3000；交稿前 `grep` 计数为 0 |
-| 标题左侧黑方块 | `keepNext`/`keepLines`/`pageBreakBefore` | 一律不设；用外层表 `cantSplit` + 显式分页符 |
+| 标题左侧黑方块（左、右各一个） | `keepNext`/`keepLines`/`pageBreakBefore` | 一律不设；用外层表 `cantSplit` + 显式分页符，见 9.1 |
+| 章标题孤悬在上一页页脚 | 分页符段排在标题**之后** | 改成「分页符段 → 标题段」，见 9.1 |
+| 上一页末尾多一条空行 | `add_page_break()` 生成 1.5 倍行距空段 | 用 1 pt 定值行高的分页符段，见 9.1 |
 | 两端对齐出现巨大空洞 | 一行里有长 ASCII 串（`A→B→C→D`）无法断行 | 把箭头串改成顿号列举，或改左对齐 |
 | 某页只剩半页 | 不可分块（整表/整图）被推到下一页 | 优先前后挪图、改图宽、补一段实质内容；不要用空行硬撑 |
 | 目录页码差 1 页 | 先更新域再改样式 | 先改 `TOC 1/2/3` 样式，再 `TOC.Update()` |
 | 目录有蓝色下划线 | 转静态后 run 仍挂 `Hyperlink` 字符样式 | 跑 `scripts/docx_toc_black.py`，`--check` 为 0 |
 | 参考文献出现 `&amp;` | Crossref 返回未反转义 | 渲染前 `_clean_ref()` |
 | 表格变满格网格 | `Table Grid` 样式或 `tblPrEx`/`tblLook` 残留 | 跑 `scripts/docx_three_line_table.py`，`--check` 退出码 0 |
+
+### 9.1 分页只能这样做（2026-12 实测）
+
+段前分页（`pageBreakBefore`）与 `keepNext`/`keepLines` 同属“黑方块”来源：Word / WPS 打开“显示编辑标记”时，
+会在段落两端各画一个黑色方块，打印不出来、但看稿时像残留符号，一律禁止。正确做法是**显式分页符**，
+且必须满足三条，任何一条做错都会留下可见后果：
+
+| 规则 | 做错的样子 | 正确做法 |
+|---|---|---|
+| 分页符单独成段，段内无可见文字 | 文字留在上一页，后面的内容却翻页了 | 分页符只放在自己的空段里 |
+| 分页符段排在标题段**之前** | 章标题孤悬在上一页页脚，下一页从正文开始 | `page_break()` 后紧跟 `heading()` |
+| 分页符段设 1 pt 定值行高、段前段后 0 | 上一页末尾多出一条空行 | `line_spacing = Pt(1)`，`space_before/after = Pt(0)` |
+
+参考实现（python-docx）：
+
+```python
+from docx.enum.text import WD_BREAK
+
+def page_break(doc):
+    p = doc.add_paragraph()
+    pf = p.paragraph_format
+    pf.space_before = Pt(0)
+    pf.space_after = Pt(0)
+    pf.line_spacing_rule = WD_LINE_SPACING.EXACTLY
+    pf.line_spacing = Pt(1)
+    r = p.add_run()
+    font(r, size=1)              # 1 pt 字号，段高近似 0
+    r.add_break(WD_BREAK.PAGE)
+
+def heading(doc, text, level, new_page=False):
+    if new_page:
+        page_break(doc)          # 先分页，再写标题——顺序不能反
+    ...
+```
+
+不要用 `doc.add_page_break()`：它留下一个 1.5 倍行距的空段，上一页底部会多一行。
+
+自检（`scripts/docx_layout_gate.py` 已内置“分页符”一节，三条规则全查；同时“外层表”判定改为
+**只对带「表 N」表题的正文表生效**，封面信息栏、意见栏这类版式表不再误报）：
+
+```bash
+python scripts/docx_layout_gate.py 报告.docx      # 期望：黑方块 0 / 分页符 0 处问题 / 退出码 0
+```
+
 
 ## 10. 交付前检查单
 
