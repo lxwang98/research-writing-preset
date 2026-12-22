@@ -137,7 +137,13 @@ def check_tables(root: etree._Element) -> list[str]:
             if val and val[0] not in ("none",):
                 errs.append(f"表{i}：{edge} 应为 none，实为 {val[0]}（会变成网格）")
         if not nested:
-            errs.append(f"表{i}：内容表没有 1×1 无边框外层表包着（整表可能跨页）")
+            # 只对"带表题的正文内容表"要求外层包装；封面信息栏、意见栏等版式表不算
+            prev = tbl.getprevious()
+            cap = ""
+            if prev is not None and prev.tag == qn("w:p"):
+                cap = _p_text(prev).lstrip()
+            if cap.startswith("表") or cap.lower().startswith("table"):
+                errs.append(f"表{i}：内容表没有 1×1 无边框外层表包着（整表可能跨页）")
     return errs
 
 
@@ -209,6 +215,60 @@ def audit_orphans(pdf: Path, md: Path) -> tuple[list[str], list[str]]:
     return warn, info
 
 
+
+HEADING_RE = re.compile(r"^(（[一二三四五六七八九十百]+）|\d+(\.\d+)*[\s　])")
+
+
+def _p_text(p: etree._Element) -> str:
+    return "".join(t.text or "" for t in p.findall(".//" + qn("w:t")))
+
+
+def _has_page_break(p: etree._Element) -> bool:
+    for br in p.findall(".//" + qn("w:br")):
+        if br.get(qn("w:type")) == "page":
+            return True
+    return False
+
+
+def check_breaks(root: etree._Element) -> list[str]:
+    """分页符的三条铁律（2026-12 补：段前分页被禁后的正确做法）。
+
+    1. 分页符只能单独成段，段内不得有任何可见文字——否则文字会被留在上一页，
+       而它后面的内容却翻到下一页（今天的实际故障就是这个）。
+    2. 分页符段必须排在标题段**之前**。排在标题之后时，标题留在上一页页脚，
+       下一页从正文开始，看起来像"章标题丢了"。
+    3. 分页符段应设成 1 pt 定值行高，否则上一页末尾多出一条空行。
+    """
+    errs: list[str] = []
+    body = root.find(qn("w:body"))
+    if body is None:
+        return errs
+    paras = [p for p in body.iter(qn("w:p"))]
+    for i, p in enumerate(paras):
+        if not _has_page_break(p):
+            continue
+        txt = _p_text(p).strip()
+        if txt:
+            errs.append(f"分页符与文字同段（文字：{txt[:24]}）：分页符必须单独成段，"
+                        "否则这段文字会留在上一页，后续内容却翻页")
+        # 规则 2：本段若只是分页符，看它前面一段是不是标题
+        if not txt and i > 0:
+            prev = paras[i - 1]
+            if HEADING_RE.match(_p_text(prev).strip()):
+                errs.append(f"分页符排在标题之后（{_p_text(prev).strip()[:24]}）："
+                            "应改为「分页符段 → 标题段」，否则标题会孤悬在上一页页脚")
+        # 规则 3：1 pt 行高
+        spacing = p.find(qn("w:pPr") + "/" + qn("w:spacing"))
+        ok = (spacing is not None
+              and spacing.get(qn("w:lineRule")) == "exact"
+              and spacing.get(qn("w:line")) in ("20", "40"))
+        if not ok:
+            errs.append("分页符段未设 1 pt 定值行高：上一页末尾会多出一条空行"
+                        "（python-docx 请用 run.add_break(WD_BREAK.PAGE)，"
+                        "并把该段 line_spacing 设为 Pt(1)、space_before/after 设为 0）")
+    return errs
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("docx", type=Path)
@@ -237,6 +297,10 @@ def main() -> int:
     if any(keep.values()):
         errs.append("正文 XML 里仍有 keepNext/keepLines/pageBreakBefore（会显示黑色小方块）；"
                     "跑 `--fix`，并把构建脚本里写这三项的地方删掉")
+
+    brk_errs = check_breaks(root)
+    print(f"分页符：{brk_errs and len(brk_errs) or 0} 处问题")
+    errs += brk_errs
 
     tbl_errs = check_tables(root)
     field_errs, counts = check_fields(root)

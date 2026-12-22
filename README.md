@@ -23,7 +23,7 @@ Agent 预设。装上它，会话里的 Agent 就是一名科研写作助手：�
 | 格式 | 泛泛地「按 APA 格式」 | GB/T 7714-2015、APA-7、MLA、Chicago、BibTeX、RIS 都有对应技能与导出脚本 |
 | 排版 | 每次重新交代字号行距 | 中文期刊版 DOCX 默认 A4、楷体/Times New Roman、小四、1.5 倍行距；目录静态无书签，标题/表格不用 keepNext（无黑方块），表格整表不跨页，参考文献 10.5 pt；交付前跑 `docx_layout_gate.py`，黑方块/三线表/交叉引用不过就不许导 PDF |
 | 语种 | 中英混杂 | 英文期刊论文按目标期刊语料适配；中文毕业论文按学校模板与中文行文习惯 |
-| 改稿 | 直接覆盖原稿 | 只增不删、改动留痕，不覆盖用户原稿 |
+| 改稿/返工 | 覆盖原稿，或堆 `_v2`、`_v3`；改动说不清 | 默认覆盖同名成品，覆盖前另存 `.bak-<日期>`；改既有 DOCX 先勘查样式与目录，只改约定文本，数字/引用/目录页码逐项机检，静态目录用 `docx_static_toc.py` 回填，交付附修改说明 |
 
 ## 技能地图（按科研阶段）
 
@@ -47,6 +47,10 @@ Agent 预设。装上它，会话里的 Agent 就是一名科研写作助手：�
 [`journal-docx-format.md`](presets/research-writing/skills/research-writing-overview/references/journal-docx-format.md)；
 人设的「论文类型默认规范」已带硬约束，日常不必重新交代字号与行距。
 英文版 DOCX 的默认字体（Times New Roman）、首行缩进 0.5 英寸与同样的静态目录流程，见同一份 reference 的第 10 节。
+
+全部写作要求（三条铁律、工作流程、语言文风、各文种默认规范、引用核验、**既有 DOCX 改写与静态目录回填**、质量门与安全）合成一张可检查的清单，见
+[`writing-requirements.md`](presets/research-writing/skills/research-writing-overview/references/writing-requirements.md)。
+它和 `cordis.patch.yml` 的人设是同一套要求的两种粒度：persona 是每轮都在上下文里的硬约束，这份表是展开说明与验收表。
 
 ## 安装
 
@@ -142,11 +146,13 @@ research-writing-preset/
 ├─ install-extra.ps1             # 拉取 7 个未入库技能
 ├─ tools/
 │  ├─ build-from-sources.py       # 从上游 clone 重建 skills/ 的脚本（映射表在文件顶部）
-│  └─ skill-overview.md           # 原创入口技能的正文
+│  ├─ skill-overview.md           # 原创入口技能的正文
+│  └─ overview-files/             # 原创入口技能的 references 与 scripts 源件（build 时复制到 presets/）
 ├─ LICENSE                        # MIT（只覆盖作者原创部分）
 └─ presets/research-writing/
    ├─ skills/<kebab-name>/SKILL.md    # 一层目录一个技能
    ├─ skills/research-writing-overview/references/
+   │  ├─ writing-requirements.md      # 写作要求总表（铁律、文风、各文种、返工、质量门）
    │  ├─ journal-docx-format.md       # 中文期刊版 DOCX 排版规范
    │  ├─ thesis-midterm-docx.md       # 学位论文/中期考核表：表单版式、背景章配图密度、文献图授权
    │  └─ citation-crossref-docx.md    # 正文 [n] 与文献表的交叉引用做法
@@ -155,6 +161,7 @@ research-writing-preset/
    │  ├─ docx_three_line_table.py     # 表格改三线表：顶/底同粗、栏目线更细
    │  ├─ docx_cite_xref.py            # 正文 [n] 与参考文献建立交叉引用（编号自动重排）
    │  ├─ docx_toc_black.py            # 目录强制黑色：摘掉蓝色 Hyperlink 字符样式
+   │  ├─ docx_static_toc.py           # 改稿后回填静态目录页码、检查孤行标题
    │  └─ docx_layout_gate.py          # 黑方块/三线表/外层表门禁
    ├─ SOURCES.md                      # 每个技能的上游仓库、许可证与用途
    └─ LICENSES/<owner>__<repo>.txt    # 上游许可原文
@@ -166,7 +173,7 @@ research-writing-preset/
 
 ## 排版体检脚本
 
-排版规范里有四类错误光靠人设约束拦不住，所以做成了脚本（`presets/research-writing/skills/research-writing-overview/scripts/`）：
+排版规范里有几类错误光靠人设约束拦不住，所以做成了脚本（`presets/research-writing/skills/research-writing-overview/scripts/`）：
 
 - **纪年写成 `一九二O年`**。根因不是模型把「零」打错，而是它选了 U+3007「〇」——楷体下就是一个裸圆环，和拉丁大写 O 无法区分。`numeral_lint.py` 扫 `〇`(U+3007)、`○`(U+25CB)、`◯`(U+25EF)、汉字数字旁的拉丁 O、全角数字，并提示汉字纪年与阿拉伯纪年混用；`--fix` 把 `〇`/`○` 换成「零」，另存 `*_fixed`，不动原件。
 - **表格不是三线表**。默认样式（`Table Grid`）会给表格加上满格网格和竖线，期刊与学位论文都要三线表：顶线与底线同粗、栏目线更细、其余边框去掉。`docx_three_line_table.py` 删 `tblStyle`/`tblLook`、逐行删 `tblPrEx`、逐单元格写 `tcBorders`（默认 1.5 pt / 0.75 pt，`--thick`/`--thin` 可改），1×1 排版外层表自动跳过；`--check` 不合规退出码 1。
@@ -175,12 +182,14 @@ research-writing-preset/
   修法是把 `TOC 1/2/3` 三个**样式**改好（10.5 pt、单倍行距、段前段后 0、黑色、无下划线）再更新目录；任何会改分页的动作（改表、改图、改行距）都排在最后一次 `TOC.Update()` 之前。
 - **目录是蓝色带下划线**。`Unlink()` 把目录域转成静态文本，但每条 run 上还挂着字符样式 `Hyperlink`（`0000FF`）——字符样式优先级高于段落样式，所以改 `TOC 1/2/3` 的颜色压不住它，PDF 里目录整页是蓝的。`docx_toc_black.py` 只对目录段（样式名含 `TOC`/`目录`，或「标题……页码」的引导点行）删掉蓝色字符样式、显式写 `w:color 000000` 与 `w:u none`，正文超链接不动；`--check` 有残留则退出码 1。
 - **正文 `[n]` 与文末文献表没有交叉引用**。旧规范第 8 节还要求「`bookmarkStart` 计数为 0」，等于禁止了交叉引用所需的书签。`docx_cite_xref.py` 默认 `--style reffield`：文献条目编号用 `SEQ _refnum` 域 + 隐藏书签 `_Ref<n>`，正文 `[n]`/`[3-5]`/`[6,9]` 用 `REF _Ref<n> \h` 域（版面仍是黑色 `[12]`）。**在 Word 里加一条文献、全选 F9，后面编号和正文引用一起后移**；`--style hyperlink` 是静态备用方案。
+- **改稿后静态目录页码对不上，小标题落在页底**。静态目录不是域，改标题文字或句子长短后页码不会自己变；标题落在版心底部、后面正文被推到次页，人翻页时也容易漏看。`docx_static_toc.py` 读取 Word 只读导出的 PDF，逐条比对目录标题与页码，`--check` 有差异退出码 1、`--fix` 写回 docx，并报告页底孤行标题（需要插显式分页符）。它只改页码 run，不把目录插回 TOC 域，格式不会丢；`--no-orphan` 可只看页码。
 
 ```powershell
 python scripts/numeral_lint.py 稿件.docx
 python scripts/docx_three_line_table.py 稿件.docx --check
 python scripts/docx_cite_xref.py 稿件.docx --check
 python scripts/docx_toc_black.py 稿件.docx --check
+python scripts/docx_static_toc.py 稿件.docx --pdf 稿件.pdf --check   # 不等时加 --fix，再只读导出重跑
 ```
 
 验收口径随之改了：删的是 `_Toc*` 书签，`_Ref*` 必须保留。详见 `presets/research-writing/skills/research-writing-overview/references/citation-crossref-docx.md`。
@@ -240,6 +249,12 @@ Word 更新域（`F9`）或保存时会按默认表样式重刷表格边框。`d
 
 **Q：目录页码整体差一页，怎么办？**
 目录的字号行距如果是在 `TOC.Update()` 之后逐段直接设置的，目录会变短、正文上移，页码却不会重算。改 `TOC 1/2/3` 三个**样式**（10.5 pt、单倍行距、段前段后 0、黑色、无下划线）再更新目录；改表、改图、改行距这类会动分页的动作，都排在最后一次 `TOC.Update()` 之前。
+
+**Q：改了标题或句子以后，目录页码对不上，怎么办？**
+静态目录不是域，页码不会自己变。先让 Word 只读导出 PDF，再跑 `docx_static_toc.py 稿件.docx --pdf 稿件.pdf --check`；`--fix` 把页码写回目录段，重新导出后必须再 `--check` 到 0 条不符。它只改页码 run，不插回 TOC 域，字体字号保持原样。列表里另外报出的「孤行标题」——标题落在版心底部、后面没有内容——用显式分页符把它移到下一页，再回填一次页码。
+
+**Q：用这个预设改一份别人给的 DOCX，会不会把格式洗掉？**
+不会整篇重建。改既有稿件走 `writing-requirements.md` 第 6 节：先勘查样式、run 结构与目录条目，只改约定文本（摘要、标题、正文），表格、图注、参考文献、英文摘要不动；多 run 段落只改目标 run，「摘 要：」这类加粗标签保留；改标题同步目录文字。数字、统计量、`[n]`、图/表编号和页码逐项机检，原稿另存 `.bak-<日期>` 再覆盖同名文件。
 
 **Q：技能目录会不会太占上下文？**
 不会全量加载：人设要求先读 `research-writing-overview` 路由表，再按阶段只加载需要的 2–3 个技能，
