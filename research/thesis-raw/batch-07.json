@@ -1,0 +1,513 @@
+[
+  {
+    "name": "华南师范大学",
+    "aliases": [
+      "华南师大",
+      "华师",
+      "SCNU",
+      "South China Normal University"
+    ],
+    "verification": "official-current",
+    "verified_at": "2026-12-29",
+    "scope": "校级学术学位研究生学位论文（博士/硕士通用），按一级学科分册发布规范与模板；本记录取自0710生物学分册（生命科学学院制定，2024-05-27；研究生院页面2026-07-10压缩包）",
+    "sources": [
+      {
+        "title": "【学位】华南师范大学学术学位研究生学位论文撰写规范及模板",
+        "url": "https://yjsy.scnu.edu.cn/a/20240716/9359.html",
+        "publisher": "华南师范大学研究生院",
+        "date": "2024-07-16",
+        "kind": "官方入口",
+        "accessed": "2026-12-29",
+        "read_full": true,
+        "evidence": "页面按一级学科列出各学科《研究生学位论文撰写规范及模板》.zip（如“0710生物学（20260710）.zip”），并注明“如对本学科研究生学位论文撰写规范存有疑问，请联系所在学院”。"
+      },
+      {
+        "title": "0710生物学 研究生学位论文撰写规范（0710生物学（20260710）.zip 内）",
+        "url": "https://statics.scnu.edu.cn/pics/yjsy/2026/0710/1783666367671916.zip",
+        "publisher": "华南师范大学生命科学学院（经研究生院学位授予栏发布）",
+        "date": "2024-05-27",
+        "kind": "规范",
+        "accessed": "2026-12-29",
+        "read_full": true,
+        "evidence": "规范载明：博士学位论文工作时间一般不少于二年，字数一般不少于5万字；博士学位论文摘要字数一般为2000字左右；关键词一般3～5个；正文小四号宋体、首行缩进两字符；参考文献符合GB/T 7714-2015。"
+      }
+    ],
+    "requirements": {
+      "paper_and_margins": "标准A4（210×297mm）白纸，纵向编排；页边距上下左右各2.5cm；页眉上边距1.5cm，页眉下加一行1.5磅粗实线；页脚下边距1.5cm。封面、英文内封、答辩合格证明、原创性声明和使用授权书单面印刷，从中文摘要开始双面印刷，每章首页应在奇数页面（右页）。",
+      "body_typography": "正文小四号宋体，首行缩进两字符，两端对齐；全文1.5倍行距，段前、段后0行；页眉和页码五号宋体居中；数字和字母用Times New Roman体；插图、表格标题小四号黑体居中；表注和图注五号宋体。",
+      "headings": "论文题名二号黑体居中；一级章标题小二号黑体居中；二级节标题小三号黑体左顶格；三级节标题四号黑体左顶格；章节标题一般不宜超过4级、不宜超过15字；建议按“第1章”“1.1”“1.1.1”编号；各章节题序阿拉伯数字用Times New Roman体。",
+      "front_parts": "学位论文一般由以下部分组成（按顺序）：封面、封面的英文翻译、答辩合格证明、中文摘要、英文摘要、目录、图表清单及主要符号说明表（必要时）、主体部分、参考文献、附录（必要时）、致谢、攻读博士/硕士学位期间取得的研究成果（必要时）、使用人工智能工具声明、原创性声明和授权使用声明。答辩合格证明须打印并加盖学院公章；使用人工智能工具声明由作者签署，明确披露所用工具名称和具体用途；原创性声明由作者亲笔签名，使用授权声明由作者和导师亲笔签名，两个声明在同一页。",
+      "abstract_keywords": "博士学位论文摘要字数一般为2000字左右，应突出创新之处，不宜使用公式、图表，不标注引用文献；中文摘要题头“摘 要”小二号黑体居中，摘要文字小四号宋体、1.5倍行距、首行缩进2字符、两端对齐；关键词在摘要后另起一行，一般3～5个，用中文分号分隔，小四号宋体（“关键词：”小四号黑体）；英文摘要和关键词应与中文一致，英文和汉语拼音用Times New Roman体，编排方式同中文摘要。",
+      "toc_and_pagination": "目录从正文部分（第一章 研究背景）开始列至三级标题，目录之前的内容及目录本身不列入目录；各层次标题序号与题名间空一汉字符位，序号左对齐、页码右对齐，中间用小黑点连接。摘要、目录、图表清单、主要符号表用罗马数字编连续码；主体从绪论/正文/结论开始至结束用阿拉伯数字编连续码；页码位于页脚居中；封面、英文内封、答辩合格证明、原创性声明和授权使用声明不编页码。页眉从主体部分开始，分奇偶页：奇数页为论文题目，偶数页为“华南师范大学博/硕士学位论文”。",
+      "figures_tables": "图应有编号，“图”加从1开始的阿拉伯数字，图较多时可分章编号（如“图3.1”）；图题置于编号之后空1个汉字间隙；编号和图题居中置于图下方，为一个整体不得拆开写于两页；论文中图的题名和图注需用中文及英文两种文字表达；图注五号中文宋体、英文Times New Roman、1.5倍行距；图片一般设为高6cm×宽8cm，可按比例缩放。表编号为“表”加从1开始的阿拉伯数字，表较多时可分章编号（如“表3.2”）；表题置于编号之后空1个汉字间隙，表编号和表题居中置于表格顶线上方；表注置于表下方；表的编排建议采用国际通行的三线表，表头中不准许使用斜线；续表应重复表头并重复表编号加“（续）”。",
+      "equations_units": "公式另行起、缩格书写，与周围文字留出足够空间；两个以上公式用从1开始的阿拉伯数字编号，公式编号右端对齐，公式较多时可分章编号。量和单位符合GB 3100、GB/T 3101、GB/T 3102；量符号通常为单个拉丁字母或希腊字母并用斜体（pH除外）；表达量值时一律使用单位的国际符号并用正体字母；数字用法符合GB/T 15835-2011，宜用阿拉伯数字，年份写全数。",
+      "citations_references": "参考文献格式符合GB/T 7714-2015；正文标注[序号]放在引文或转述观点最后一个句号之前，以上角标形式置于方括号中；也允许（作者, 出版年份）著者-出版年制，此时参考文献表按作者音序/字母升序排列、先英文后中文；条目作者3位以内全部列出，3位以上列前3位后加“，等”或“，et al”；文献类型标识M/C/G/N/J/D/R/S/P/DB/CP/EB/A/CM/DS/Z，电子文献加载体标识如[DB/OL]。",
+      "printing_submission": "书脊用小四号黑体、1.5倍行距：上方写学位授予单位名称和论文题目，下方写姓名和获学位年份批次（如“华南师范大学博士学位论文 论文题目 姓名 2024年夏季”）；用学校统一印制的学位论文封面线装或热胶装订成册，不能用钉子、简易文件夹装订；答辩通过后除提交学院研工办外，还需自行提交校图书馆（含纸质版和电子版，提交后才能办理离校手续），提交入口https://lib.scnu.edu.cn/services/lunwentijiao/；电子版为“学号姓名”命名的PDF，须与纸质终稿同一版本。",
+      "other": "博士学位论文工作时间一般不少于二年，字数一般不少于5万字；用外文撰写学位论文须获所在学位评定分委员会批准，并附不少于6000字的详细中文概要；学位论文密级分公开、内部、涉密，目前学校无涉密学位论文，论文首页请勿填写涉密。"
+    },
+    "college_overrides": [
+      "规范按一级学科分册发布：本记录取自0710生物学分册（生命科学学院制定），其他学科的模板与细则需在研究生院“学术学位研究生学位论文撰写规范及模板”页面下载对应学科压缩包。",
+      "专业学位研究生适用《华南师范大学专业学位研究生学位论文撰写规范及模板》，另行发布。"
+    ],
+    "gaps": [
+      "各一级学科/专业学位培养指导委员会可作更具体规定，本记录仅核对0710生物学分册，其他学科以所在学科分册和学院通知为准。",
+      "答辩合格证明、封面、声明等固定格式需使用学校/学科提供的模板附件。"
+    ],
+    "notes": "写作助手按小四宋体、1.5倍行距、段前段后0行、首行缩进2字符、页边距2.5cm排版；注意“使用人工智能工具声明”是单独组成部分，各一级学科格式细则可能不同。"
+  },
+  {
+    "name": "广西大学",
+    "aliases": [
+      "广西大学",
+      "GXU",
+      "Guangxi University"
+    ],
+    "verification": "official-current",
+    "verified_at": "2026-12-29",
+    "scope": "校级研究生学位论文撰写规则（博士/硕士通用，含专业学位；2026年3月研究生院培训用PDF，依据GB/T 7713.1—2025等新版国标）",
+    "sources": [
+      {
+        "title": "广西大学学位论文撰写规范专题培训（附件：广西大学学位论文撰写规则202603.pdf）",
+        "url": "https://yjsc.gxu.edu.cn/info/1035/2468.htm",
+        "publisher": "广西大学研究生院",
+        "date": "2026-03-27",
+        "kind": "写作指南",
+        "accessed": "2026-12-29",
+        "read_full": true,
+        "evidence": "页面发布于2026-03-27，正文“广西大学学位论文撰写规范PPT见附件”，附件《广西大学学位论文撰写规则202603.pdf》。"
+      },
+      {
+        "title": "广西大学学位论文撰写规则202603.pdf",
+        "url": "https://yjsc.gxu.edu.cn/system/_content/download.jsp?urltype=news.DownloadAttachUrl&owner=1934138075&wbfileid=17914541",
+        "publisher": "广西大学研究生院",
+        "date": "2026-03",
+        "kind": "规范",
+        "accessed": "2026-12-29",
+        "read_full": true,
+        "evidence": "共66页；载明页边距上2.8cm下2.2cm左2.8cm右2.5cm；正文宋体小四、1.25倍行距或25磅行距；博士学位论文不少于5万字；参考文献符合GB/T 7714—2025；目录页三号黑体加粗。"
+      }
+    ],
+    "requirements": {
+      "paper_and_margins": "A4标准纸（210mm×297mm），幅面白色；页边距上2.8cm、下2.2cm、左2.8cm、右2.5cm；除学位论文原创性声明及使用授权声明、学位论文受资助项目说明采用A4单面打印外，其余内容一律A4双面打印，均左侧装订；用热融胶装订，不要用钉子装订。",
+      "body_typography": "正文宋体小四号，1.25倍行距或25磅行距，段前段后0磅，两端对齐；英文用Times New Roman体12磅；每一章另起一页。",
+      "headings": "章为一级节标题“第X章 XXXX”，三号黑体加粗，段前后空1行，居中；二级节标题“1.1”四号黑体加粗，段前后空0.5行；三级节标题“1.1.1”小四号黑体加粗；四级“1.1.1.1”小四号宋体；正文一般设立至四级标题；各级标题编号全部顶格排、后空1个汉字间隙接标题，标题末尾不加标点，正文另起行。",
+      "front_parts": "前置部分：封面（含题名页）、版权页（含独创性声明及学位论文使用授权说明，须作者和导师亲笔签名并填写日期）、摘要页（中文摘要页及英文摘要页）、目录页，缩写/符号清单/术语表（根据需要）、插图和附表清单（根据需要，较多时置于目录次页之后）；正文：绪论（引言）、主体、结论；结尾：参考文献、附录（按需）、索引（按需，依据GB/T 41210编制，“创新索引”以加粗标星突出创新点）、作者在学期间所取得的科研成果、致谢页、封底（空白页结尾）。封面含论文类型（专业学位在“博士/硕士”后增“专业”二字）、题目、作者姓名、学校名称、日期XXXX年XX月；题名页含密级（仅国防军工项目；内部论文不属涉密）、分类号、中英文题目、作者、指导教师（专业学位校内与行业导师均填）、学科专业、学院名称、答辩委员会主席等。",
+      "abstract_keywords": "摘要包括论文题目、“摘要”字样（居中）、摘要正文、关键词；摘要一般为300～1000字（博士、硕士同）；以外文撰写的学位论文应在同语种外文摘要之后附中文摘要及中文关键词，中文摘要字数宜不少于5000字；摘要不宜使用公式、图表，不标注引用文献；关键词3～5个，之间用分号分开；英文摘要内容和关键词应与中文摘要分别对应。",
+      "toc_and_pagination": "“目录”两字中间间隔一个空格，三号黑体加粗；目次内容小四号字体，页码居中对齐，两端对齐，行间距1.25；二级标题目录首行缩进2字符，三级缩进4字符；目录显示级别不超过4级。页眉从主体部分第一章开始标注，奇偶页相同：左上顶格为“广西大学博士（硕士）学位论文”或“广西大学博士（硕士）专业学位论文”，右上顶格为论文题目（可分行），隶书小四号字，加横线。页码从摘要页开始编页码，页面底端居中，以古罗马数字（Ⅰ、Ⅱ、Ⅲ）排序；主体部分第一章开始另行编页码，阿拉伯数字（1，2，3）依次排序，页面底端居中。",
+      "figures_tables": "图包括曲线图、构造图、示意图、框图、流程图、记录图、地图、照片等；先见文字后接图，图必须按规定符号标注单位，引用图应在图题右上角标出来源；分图号标注在分图左上角并在图题下列出各部分内容；图号按章顺序编号（如“图2-1”）；图题以中英文对应表示，置于图下方，中文五号宋体加粗，英文五号Times New Roman加粗。表应选用三线表；表按章顺序编号（如“表2-1”）；表题中英文对应，表序表题置于表上方，中文五号宋体加粗、英文五号Times New Roman加粗；表需转页接排时在随后各页重复表编号，编号后跟表题（可省略）和“（续）”，置于表上方，续表均应重复表头；表中不宜用“同上”“同左”“，”和类似词，一律填入具体数字或文字；“空白”代表未测或无此项，“—”或“…”代表未发现，“0”代表确为零；图表题与图表应在同一页。",
+      "equations_units": "公式另行起并缩格书写；有两个以上公式时用从“1”开始的阿拉伯数字编号，编号置于括号内；公式编号右端对齐，公式与编号之间可用“…”连接；公式较多时按章编号；较长公式转行尽可能在“＝”处回行，或在“+”“－”“×”“/”等记号处回行。各级标题末尾不加标点。",
+      "citations_references": "引文标注可采用顺序编码制或著者-出版年制，但全文必须统一；顺序编码制如“裴伟[7,9]提出…”“…的研究[255-256]”，著者-出版年制如“（Przemienicki,1968）”；注释可作为脚注在页下分散著录，切忌文中注释。参考文献置于正文后并另起页，所有被引文献均列入；编排格式须符合GB/T 7714—2025《信息与文献 参考文献著录规则》；顺序编码制按编码顺序排列“[1]”，著者-出版年制按正文首次引用先后递增或按著者字顺和出版年排序；作者3位及以内全列，中外作者姓前名后，外国人姓首字母大写、名用首字母大写（Wells H G），3位以上列前3位后加“，等”或“, et al.”；缺项连同标点略去，页码不可省略，起止页码用“-”相连，不同引用范围用“,”相隔；文献类型按GB/T 3469标识。",
+      "printing_submission": "封面：类型隶书三号加粗，题目宋体一号加粗、行距1.25倍，作者宋体一号加粗（盲审论文不写），书脊宋体三号加粗，时间宋体小二加粗；扉页：分类号/学校代码/密级/学号Times New Roman小三号，论文类型隶书二号加粗，中文题目宋体小一号加粗，英文题目Times New Roman二号加粗，作者/导师/合作导师宋体小三号（盲审不写），专业名称、研究方向、所在学院、学位授予日期、答辩日期、答辩委员会主席宋体小三号；扉页日期格式统一为“XXXX年XX月XX日”。“参考文献”标题三号黑体加粗；附录标题同各章标题（三号黑体加粗，段前后空1行，中间一个空格），附录正文宋体小四（英文Times New Roman 12磅）；作者科研成果标题同各章标题（三号黑体加粗，段前后空1行，宋体小四，英文Times New Roman 10.5磅）；致谢标题同各章标题，正文仿宋小四；学位论文盲审版本需隐去学术成果作者信息、致谢页暂不保留、封面作者不写；延迟公开需填写《广西大学研究生保密论文审批表》，封面密级栏填“内部”，无需保密的密级栏留空。",
+      "other": "博士学位论文的字数不少于5万字，硕士学位论文不少于3万字；博士学位论文创新点通常归纳为三点（最多四点），硕士两点即可；新名词、新术语、新概念应作解释；日期时间格式GB/T 7408.1、标点GB/T 15834、数字GB/T 15835、科学技术名词CY/T 119；封面论文类型博士/硕士论文、专业学位增“专业”二字；题名页对留学生姓名按护照英文名。"
+    },
+    "college_overrides": [],
+    "gaps": [
+      "该PDF为研究生院2026年3月培训课件（《撰写规则》），正式学位申请时请以研究生院当年通知及学院要求为准。",
+      "部分封面、摘要页示例为图片，字体细节以学校当年发布的模板为准。"
+    ],
+    "notes": "写作助手按A4、页边距上2.8cm下2.2cm左2.8cm右2.5cm、正文宋体小四、行距1.25倍或25磅、两端对齐排版；章标题三号黑体加粗，摘要起页码为罗马数字、正文起为阿拉伯数字；参考文献按GB/T 7714—2025。"
+  },
+  {
+    "name": "海南大学",
+    "aliases": [
+      "海大",
+      "HNU",
+      "Hainan University"
+    ],
+    "verification": "not-publicly-verified",
+    "verified_at": "2026-12-29",
+    "scope": null,
+    "sources": [],
+    "requirements": {
+      "paper_and_margins": null,
+      "body_typography": null,
+      "headings": null,
+      "front_parts": null,
+      "abstract_keywords": null,
+      "toc_and_pagination": null,
+      "figures_tables": null,
+      "equations_units": null,
+      "citations_references": null,
+      "printing_submission": null,
+      "other": null
+    },
+    "college_overrides": [],
+    "gaps": [
+      "本次限时未核实公开官方规范",
+      "记录为待核实，不代表该校没有相关规定"
+    ],
+    "notes": "已访问研究生院官网学位授予/下载中心/管理规定栏目，限时内未定位到公开的研究生学位论文撰写规范全文，待后续核实。"
+  },
+  {
+    "name": "四川大学",
+    "aliases": [
+      "川大",
+      "SCU",
+      "Sichuan University"
+    ],
+    "verification": "not-publicly-verified",
+    "verified_at": "2026-12-29",
+    "scope": null,
+    "sources": [],
+    "requirements": {
+      "paper_and_margins": null,
+      "body_typography": null,
+      "headings": null,
+      "front_parts": null,
+      "abstract_keywords": null,
+      "toc_and_pagination": null,
+      "figures_tables": null,
+      "equations_units": null,
+      "citations_references": null,
+      "printing_submission": null,
+      "other": null
+    },
+    "college_overrides": [],
+    "gaps": [
+      "本次限时未核实公开官方规范",
+      "记录为待核实，不代表该校没有相关规定"
+    ],
+    "notes": "已定位研究生院官网(gs.scu.edu.cn，直接访问返回412)，限时内未核实公开发布的学位论文撰写规范全文，待后续补充核查。"
+  },
+  {
+    "name": "西南交通大学",
+    "aliases": [
+      "西南交大",
+      "SWJTU",
+      "Southwest Jiaotong University"
+    ],
+    "verification": "not-publicly-verified",
+    "verified_at": "2026-12-29",
+    "scope": null,
+    "sources": [],
+    "requirements": {
+      "paper_and_margins": null,
+      "body_typography": null,
+      "headings": null,
+      "front_parts": null,
+      "abstract_keywords": null,
+      "toc_and_pagination": null,
+      "figures_tables": null,
+      "equations_units": null,
+      "citations_references": null,
+      "printing_submission": null,
+      "other": null
+    },
+    "college_overrides": [],
+    "gaps": [
+      "本次限时未核实公开官方规范",
+      "记录为待核实，不代表该校没有相关规定"
+    ],
+    "notes": "本次限时未核实公开官方规范，待后续补充核查。"
+  },
+  {
+    "name": "电子科技大学",
+    "aliases": [
+      "成电",
+      "电子科大",
+      "UESTC"
+    ],
+    "verification": "not-publicly-verified",
+    "verified_at": "2026-12-29",
+    "scope": null,
+    "sources": [],
+    "requirements": {
+      "paper_and_margins": null,
+      "body_typography": null,
+      "headings": null,
+      "front_parts": null,
+      "abstract_keywords": null,
+      "toc_and_pagination": null,
+      "figures_tables": null,
+      "equations_units": null,
+      "citations_references": null,
+      "printing_submission": null,
+      "other": null
+    },
+    "college_overrides": [],
+    "gaps": [
+      "本次限时未核实公开官方规范",
+      "记录为待核实，不代表该校没有相关规定"
+    ],
+    "notes": "已定位研究生院官网(gr.uestc.edu.cn)，限时内未核实公开发布的学位论文撰写规范全文，待后续补充核查。"
+  },
+  {
+    "name": "四川农业大学",
+    "aliases": [
+      "川农大",
+      "川农",
+      "SICAU"
+    ],
+    "verification": "not-publicly-verified",
+    "verified_at": "2026-12-29",
+    "scope": null,
+    "sources": [],
+    "requirements": {
+      "paper_and_margins": null,
+      "body_typography": null,
+      "headings": null,
+      "front_parts": null,
+      "abstract_keywords": null,
+      "toc_and_pagination": null,
+      "figures_tables": null,
+      "equations_units": null,
+      "citations_references": null,
+      "printing_submission": null,
+      "other": null
+    },
+    "college_overrides": [],
+    "gaps": [
+      "本次限时未核实公开官方规范",
+      "记录为待核实，不代表该校没有相关规定"
+    ],
+    "notes": "本次限时未核实公开官方规范，待后续补充核查。"
+  },
+  {
+    "name": "西南财经大学",
+    "aliases": [
+      "西财",
+      "SWUFE"
+    ],
+    "verification": "not-publicly-verified",
+    "verified_at": "2026-12-29",
+    "scope": null,
+    "sources": [],
+    "requirements": {
+      "paper_and_margins": null,
+      "body_typography": null,
+      "headings": null,
+      "front_parts": null,
+      "abstract_keywords": null,
+      "toc_and_pagination": null,
+      "figures_tables": null,
+      "equations_units": null,
+      "citations_references": null,
+      "printing_submission": null,
+      "other": null
+    },
+    "college_overrides": [],
+    "gaps": [
+      "本次限时未核实公开官方规范",
+      "记录为待核实，不代表该校没有相关规定"
+    ],
+    "notes": "本次限时未核实公开官方规范，待后续补充核查。"
+  },
+  {
+    "name": "重庆大学",
+    "aliases": [
+      "重大",
+      "CQU",
+      "Chongqing University"
+    ],
+    "verification": "not-publicly-verified",
+    "verified_at": "2026-12-29",
+    "scope": null,
+    "sources": [],
+    "requirements": {
+      "paper_and_margins": null,
+      "body_typography": null,
+      "headings": null,
+      "front_parts": null,
+      "abstract_keywords": null,
+      "toc_and_pagination": null,
+      "figures_tables": null,
+      "equations_units": null,
+      "citations_references": null,
+      "printing_submission": null,
+      "other": null
+    },
+    "college_overrides": [],
+    "gaps": [
+      "本次限时未核实公开官方规范",
+      "记录为待核实，不代表该校没有相关规定"
+    ],
+    "notes": "已定位研究生院官网(graduate.cqu.edu.cn，直接访问返回412)，限时内未核实公开发布的学位论文撰写规范全文，待后续补充核查。"
+  },
+  {
+    "name": "西南大学",
+    "aliases": [
+      "西大",
+      "SWU",
+      "Southwest University"
+    ],
+    "verification": "not-publicly-verified",
+    "verified_at": "2026-12-29",
+    "scope": null,
+    "sources": [],
+    "requirements": {
+      "paper_and_margins": null,
+      "body_typography": null,
+      "headings": null,
+      "front_parts": null,
+      "abstract_keywords": null,
+      "toc_and_pagination": null,
+      "figures_tables": null,
+      "equations_units": null,
+      "citations_references": null,
+      "printing_submission": null,
+      "other": null
+    },
+    "college_overrides": [],
+    "gaps": [
+      "本次限时未核实公开官方规范",
+      "记录为待核实，不代表该校没有相关规定"
+    ],
+    "notes": "已定位研究生院官网(pgs.swu.edu.cn)，限时内未核实公开发布的学位论文撰写规范全文，待后续补充核查。"
+  },
+  {
+    "name": "贵州大学",
+    "aliases": [
+      "贵大",
+      "GZU",
+      "Guizhou University"
+    ],
+    "verification": "not-publicly-verified",
+    "verified_at": "2026-12-29",
+    "scope": null,
+    "sources": [],
+    "requirements": {
+      "paper_and_margins": null,
+      "body_typography": null,
+      "headings": null,
+      "front_parts": null,
+      "abstract_keywords": null,
+      "toc_and_pagination": null,
+      "figures_tables": null,
+      "equations_units": null,
+      "citations_references": null,
+      "printing_submission": null,
+      "other": null
+    },
+    "college_overrides": [],
+    "gaps": [
+      "本次限时未核实公开官方规范",
+      "记录为待核实，不代表该校没有相关规定"
+    ],
+    "notes": "已定位研究生院官网(gs.gzu.edu.cn)，限时内未核实公开发布的学位论文撰写规范全文，待后续补充核查。"
+  },
+  {
+    "name": "云南大学",
+    "aliases": [
+      "云大",
+      "YNU",
+      "Yunnan University"
+    ],
+    "verification": "not-publicly-verified",
+    "verified_at": "2026-12-29",
+    "scope": null,
+    "sources": [],
+    "requirements": {
+      "paper_and_margins": null,
+      "body_typography": null,
+      "headings": null,
+      "front_parts": null,
+      "abstract_keywords": null,
+      "toc_and_pagination": null,
+      "figures_tables": null,
+      "equations_units": null,
+      "citations_references": null,
+      "printing_submission": null,
+      "other": null
+    },
+    "college_overrides": [],
+    "gaps": [
+      "本次限时未核实公开官方规范",
+      "记录为待核实，不代表该校没有相关规定"
+    ],
+    "notes": "已定位研究生院官网(www.grs.ynu.edu.cn)，限时内未核实公开发布的学位论文撰写规范全文，待后续补充核查。"
+  },
+  {
+    "name": "西藏大学",
+    "aliases": [
+      "藏大",
+      "UTibet",
+      "Tibet University"
+    ],
+    "verification": "not-publicly-verified",
+    "verified_at": "2026-12-29",
+    "scope": null,
+    "sources": [],
+    "requirements": {
+      "paper_and_margins": null,
+      "body_typography": null,
+      "headings": null,
+      "front_parts": null,
+      "abstract_keywords": null,
+      "toc_and_pagination": null,
+      "figures_tables": null,
+      "equations_units": null,
+      "citations_references": null,
+      "printing_submission": null,
+      "other": null
+    },
+    "college_overrides": [],
+    "gaps": [
+      "本次限时未核实公开官方规范",
+      "记录为待核实，不代表该校没有相关规定"
+    ],
+    "notes": "本次限时未核实公开官方规范，待后续补充核查。"
+  },
+  {
+    "name": "西北大学",
+    "aliases": [
+      "西大",
+      "NWU",
+      "Northwest University"
+    ],
+    "verification": "not-publicly-verified",
+    "verified_at": "2026-12-29",
+    "scope": null,
+    "sources": [],
+    "requirements": {
+      "paper_and_margins": null,
+      "body_typography": null,
+      "headings": null,
+      "front_parts": null,
+      "abstract_keywords": null,
+      "toc_and_pagination": null,
+      "figures_tables": null,
+      "equations_units": null,
+      "citations_references": null,
+      "printing_submission": null,
+      "other": null
+    },
+    "college_overrides": [],
+    "gaps": [
+      "本次限时未核实公开官方规范",
+      "记录为待核实，不代表该校没有相关规定"
+    ],
+    "notes": "已定位研究生院官网(yjs.nwu.edu.cn)，限时内未核实公开发布的学位论文撰写规范全文，待后续补充核查。"
+  },
+  {
+    "name": "西安交通大学",
+    "aliases": [
+      "西安交大",
+      "西交",
+      "XJTU",
+      "Xi'an Jiaotong University"
+    ],
+    "verification": "not-publicly-verified",
+    "verified_at": "2026-12-29",
+    "scope": null,
+    "sources": [],
+    "requirements": {
+      "paper_and_margins": null,
+      "body_typography": null,
+      "headings": null,
+      "front_parts": null,
+      "abstract_keywords": null,
+      "toc_and_pagination": null,
+      "figures_tables": null,
+      "equations_units": null,
+      "citations_references": null,
+      "printing_submission": null,
+      "other": null
+    },
+    "college_overrides": [],
+    "gaps": [
+      "本次限时未核实公开官方规范",
+      "记录为待核实，不代表该校没有相关规定"
+    ],
+    "notes": "本次限时未核实公开官方规范，待后续补充核查。"
+  }
+]

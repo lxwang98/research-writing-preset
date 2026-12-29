@@ -1,6 +1,6 @@
 # 科研写作模式 · DSH Agent 预设（research-writing）
 
-一个把 **75 个学术技能**（另有 7 个按许可要求由脚本拉取）整合在一起的 DeepSeek Harness
+一个把 **76 个学术技能**（另有 7 个按许可要求由脚本拉取）整合在一起的 DeepSeek Harness
 Agent 预设。装上它，会话里的 Agent 就是一名科研写作助手：会检索真实文献、会精读与做结构化
 笔记、会写英文期刊论文、会写中文毕业论文、会按目标期刊/学校要求排版与套引用格式，并且被写死
 了「不许编造文献」的硬规则。
@@ -11,7 +11,7 @@ Agent 预设。装上它，会话里的 Agent 就是一名科研写作助手：�
 
 - 预设 id：`research-writing`
 - 显示名：**科研写作模式**
-- 技能：82 个（仓库直接分发 75 个，`install-extra.ps1` 拉取 7 个）
+- 技能：83 个（仓库直接分发 76 个，`install-extra.ps1` 拉取 7 个）
 - 覆盖：选题 → 文献检索 → 精读 → 综述 → 英文期刊论文 / 中文毕业论文 → 引用格式 → 投稿 → 审稿回复
 
 ## 它和「普通对话」有什么不一样
@@ -34,14 +34,14 @@ Agent 预设。装上它，会话里的 Agent 就是一名科研写作助手：�
 | 文献检索 | `scholar-kit`（CNKI + OpenAlex + Semantic Scholar + arXiv + NSSD + DBLP + BASE）、`paper-search-pro`、`multi-source-paper-search`、`literature-harvest`、`arxiv-lookup`、`paper-lookup`、`research-lookup` |
 | 精读笔记 | `paper-analyzer`、`paper-reading-skill`、`deeppapernote`、`paper-analyzer-nature`、`scientific-critical-thinking` |
 | 综述写作 | `literature-review`、`literature-review-zh`、`systematic-review-screener`、`review-article-architecture` |
-| 中文毕业论文 | `chinese-thesis-workbench`、`thesis-writer-zh`、`humanities-thesis`、`dissertation-polisher-zh`、`chinese-reference-formatter`、`deai-academic-zh` |
+| 中文毕业论文 | `thesis-format-cn`（985/211 博士格式证据查询）、`chinese-thesis-workbench`、`thesis-writer-zh`、`humanities-thesis`、`dissertation-polisher-zh`、`chinese-reference-formatter`、`deai-academic-zh` |
 | 英文期刊论文 | `academic-paper`、`academic-pipeline`、`nature-paper-workflow`、`paper-spine`、`write-scientific-manuscript`、`academic-writing`、`journal-adapt-writing`、`scientific-writing` |
 | 引用与核对 | `citation-verifier`、`claim-source-verification`、`fetch-bib`、`wenxian`、`citation-management`、`apa-referencing` |
 | 图表与投稿 | `figure-planner`、`nature-figure`、`venue-templates`、`submission-audit`、`latex-paper-skills` |
 | 审稿与回复 | `paper-review-pipeline`、`manuscript-review-skill`、`AI-research-feedback`、`rebuttal-response`、`peer-review` |
 | 去 AI 味 | `humanizer`、`humanize-academic-writing`、`deai-academic-zh`、`anti-defensive-writing` |
 
-完整清单（82 个，含上游仓库与许可证）见 [`presets/research-writing/SOURCES.md`](presets/research-writing/SOURCES.md)。
+完整清单（83 个，含上游仓库与许可证）见 [`presets/research-writing/SOURCES.md`](presets/research-writing/SOURCES.md)。
 
 中文期刊版 DOCX 的完整排版规范（页面、字体字号、表格、参考文献、静态目录、构建流程、验收清单）见
 [`journal-docx-format.md`](presets/research-writing/skills/research-writing-overview/references/journal-docx-format.md)；
@@ -52,9 +52,28 @@ Agent 预设。装上它，会话里的 Agent 就是一名科研写作助手：�
 [`writing-requirements.md`](presets/research-writing/skills/research-writing-overview/references/writing-requirements.md)。
 它和 `cordis.patch.yml` 的人设是同一套要求的两种粒度：persona 是每轮都在上下文里的硬约束，这份表是展开说明与验收表。
 
+### 985/211 博士论文格式证据库（v1.4.0 新增）
+
+原创技能 [`thesis-format-cn`](presets/research-writing/skills/thesis-format-cn/SKILL.md) 收录 **116 所口径**的中国 985/211 高校博士论文格式记录。它不只列校名：逐校保留**证据状态、适用范围、官方文件日期、可点击的官方来源、证据摘记和未核实缺口**；不会把没有查到的要求写成学校规定，也不会在无官方正文时自动套用其他学校模板。
+
+> **证据边界（2026-12-29 快照）**：116 所中，27 所核实到官方现行版、11 所只核实到官方历史版、12 所只核实到官方入口（其中 2 所读到部分官方通知）、66 所未核实到公开官方规范。所有记录共 40 所有至少一条可读格式证据，34 所的 11 个字段都有内容；其余字段明确为“未核实”。**这不是“116 所学校的博士格式要求都已收齐”的成品数据库**，而是一套可继续补充、每一条都带证据边界的格式证据库；直接按某校写论文前请先看该条状态，并在研究生院和学院当年官方模板/通知上确认。
+
+直接查询（无需联网，读取随技能分发的本地 JSON）：
+
+```text
+python presets/research-writing/skills/thesis-format-cn/scripts/thesis_format.py --school "清华大学"
+python presets/research-writing/skills/thesis-format-cn/scripts/thesis_format.py --school 北大 --json
+python presets/research-writing/skills/thesis-format-cn/scripts/thesis_format.py --list --status official-current
+python presets/research-writing/skills/thesis-format-cn/scripts/thesis_format.py --coverage
+```
+
+总览表在 [`references/INDEX.md`](presets/research-writing/skills/thesis-format-cn/references/INDEX.md)，完整记录在 [`references/china-doctoral-formats.json`](presets/research-writing/skills/thesis-format-cn/references/china-doctoral-formats.json)。`research/thesis-raw/` 保存调研原始记录、教育部 985/211 名单与来源；[`tools/build-thesis-format-library.py`](tools/build-thesis-format-library.py) 严格校验全覆盖、重复项、11 字段与来源后生成发布数据，[`tools/build-from-sources.py`](tools/build-from-sources.py) 重建上游技能时会保留这个原创技能。
+
+**正确用法**：`research-writing-overview` 已把 `thesis-format-cn` 作为中国博士毕业论文的首要入口。状态是 `official-current` 时可按已核实字段起草并核对学院最新细则；`official-historical` 必须提醒用户核对现行版；`official-page-only` / `not-publicly-verified` 只报告查到的官方入口或通知，不能编造缺失的页边距、字号行距、摘要字数或参考文献规则。用法细则是 [`thesis-format-cn/SKILL.md`](presets/research-writing/skills/thesis-format-cn/SKILL.md)。
+
 ## 安装
 
-前置：一份能正常启动的 DeepSeek Harness（DSH 0.2.x）。本预设不引入新的第三方 npm 包，用的都是
+前置：一份能正常启动的 DeepSeek Harness（DSH 0.4.x）。本预设不引入新的第三方 npm 包，用的都是
 DSH 自带插件（人设、文件读写、命令行、技能、计划模式、子代理、压缩等），只是按科研写作场景重新组合，
 另加一套人设与技能库。
 
@@ -90,7 +109,7 @@ dsh plugin install "link:D:\dsh-bundles\research-writing-preset" --profile deskt
 plugin_manager install_bundle target="github:lxwang98/research-writing-preset"
 ```
 
-装完只有 75 个技能。要补那 7 个，需要把 `install-extra.ps1` 指向已安装的包目录
+装完只有 76 个技能。要补那 7 个，需要把 `install-extra.ps1` 指向已安装的包目录
 （在 `%USERPROFILE%\.dsh\profiles\<profile>\node_modules\@local\dsh-preset-research-writing`），
 且**每次重装都会被覆盖**，所以长期使用建议走方式一。
 
@@ -106,7 +125,7 @@ plugin_manager install_bundle target="github:lxwang98/research-writing-preset"
 3. 让 Agent 先加载 `research-writing-overview`（人设已把这一步写进工作方法），它是「阶段 → 技能」路由表。
 4. 检索链默认 `scholar-kit`，交叉校验用 `paper-search-pro` / `multi-source-paper-search`；引用落地前用
    `citation-verifier` / `fetch-bib` / `wenxian` 核对 DOI、PMID、arXiv ID。
-5. 中文毕业论文：`chinese-thesis-workbench` → `thesis-writer-zh` / `humanities-thesis` →
+5. 中文博士毕业论文：先说学校和年份。Agent 会先查 `thesis-format-cn` 的官方证据状态，再走 `chinese-thesis-workbench` → `thesis-writer-zh` / `humanities-thesis` →
    `chinese-reference-formatter`（GB/T 7714-2015）→ `deai-academic-zh`。
 6. 英文期刊：`academic-pipeline` → `academic-paper` / `nature-paper-workflow` → `venue-templates` →
    `submission-audit` → `rebuttal-response`。
@@ -118,7 +137,7 @@ plugin_manager install_bundle target="github:lxwang98/research-writing-preset"
 | 内容 | 是否入库 | 说明 |
 |---|---|---|
 | `cordis.patch.yml`、`package.json`、`lib/`、`tools/`、`install-extra.ps1`、`README.md` | ✅ | 本项目的组合、脚本与文档，作者原创（MIT） |
-| `presets/research-writing/skills/research-writing-overview/` | ✅ | 原创入口技能（阶段路由 + 反编造规则） |
+| `presets/research-writing/skills/research-writing-overview/`、`presets/research-writing/skills/thesis-format-cn/` | ✅ | 原创入口技能（阶段路由 + 反编造规则）与原创 985/211 博士论文格式证据库 |
 | 74 个上游采用宽松许可的技能 | ✅ | MIT 70 / Apache-2.0 2 / MulanPSL-2.0 1 / LGPL-3.0 1，各带上游许可原文 |
 | 7 个非宽松/无许可技能 | 由 `install-extra.ps1` 拉取 | CC BY-NC 4.0 ×5（Imbad0202 的论文流水线）、上游未声明许可证 ×2 |
 
@@ -130,7 +149,7 @@ plugin_manager install_bundle target="github:lxwang98/research-writing-preset"
 | Apache-2.0 | 2 | `paper-search-pro`、`paper-reader` |
 | MulanPSL-2.0 | 1 | `thesis-writer-zh` |
 | LGPL-3.0 | 1 | `wenxian` |
-| 原创 | 1 | `research-writing-overview` |
+| 原创 | 2 | `research-writing-overview`、`thesis-format-cn` |
 
 未入库、由 `install-extra.ps1` 拉取的 7 个：`academic-paper`、`academic-pipeline`、`deep-research`、
 `paper-review-pipeline`、`systematic-review-screener`（CC BY-NC 4.0，仅限非商业用途）、
@@ -204,7 +223,7 @@ python scripts/docx_static_toc.py 稿件.docx --pdf 稿件.pdf --check   # 不�
   `@local/dsh-preset-research-writing/package.json` 再拼 `presets/research-writing/skills`。
   **必须走 `createRequire(baseUrl).resolve(...)`**：`baseUrl` 是注册表的位置（profile 目录），
   不是 patch 文件所在目录。
-- `tool-skill` 的 `catalogDescriptionMaxLength: 300`：82 个技能如果按默认 500 字符展示，
+- `tool-skill` 的 `catalogDescriptionMaxLength: 300`：83 个技能如果按默认 500 字符展示，
   每轮光技能目录就要吃掉一万多 token。
 - `tool-pwsh` / `tool-bash` 按平台互斥启用；`tool-web` 开 search + fetch（抓期刊页与 PDF 必需）。
 - 计划模式、压缩、委派各用 `cordis:group` + `isolate`，避免和宿主平面抢服务实例。

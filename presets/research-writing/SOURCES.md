@@ -1,14 +1,15 @@
 # 技能来源与许可（SOURCES）
 
-本预设收录 82 个技能，全部来自 GitHub 开源仓库，原样收录（仅规范化 `SKILL.md` 的 YAML frontmatter、剔除超大示例资源）。
+本预设收录 83 个技能：81 个来自 GitHub 开源仓库，原样收录（仅规范化 `SKILL.md` 的 YAML frontmatter、剔除超大示例资源）；2 个为本预设原创。
 
-**分发边界**：本仓库只直接分发可以再分发的技能（MIT / Apache-2.0 / MulanPSL-2.0 / LGPL-3.0，共 75 个）；
+**分发边界**：本仓库只直接分发可以再分发的技能（MIT / Apache-2.0 / MulanPSL-2.0 / LGPL-3.0 / 本预设原创，共 76 个）；
 标记为「不随仓库分发」的 7 个技能，其上游许可是 CC BY-NC 4.0 或未声明许可证，由 `install-extra.ps1` 在你自己的机器上从上游拉取。
 各仓库许可原文见 `LICENSES/`；使用前请遵守上游条款。
 
 | 技能 | 上游仓库 | 许可 | 说明 |
 |---|---|---|---|
 | `research-writing-overview` | 本预设自带（原创） | 本预设原创（MIT） | 总览与路由：把科研全流程映射到本预设的具体技能，并给出反编造引用规则 |
+| `thesis-format-cn` | 本预设自带（原创） | 本预设原创（MIT） | 985/211 博士论文格式证据库：116 所的证据状态、官方来源、证据摘记与缺口；提供离线查询脚本 |
 | `academic-paper` | https://github.com/Imbad0202/academic-research-skills | CC BY-NC 4.0，不随仓库分发（install-extra.ps1 拉取） | 12-agent 学术论文写作流水线：11 种模式（全文/大纲/修订/摘要/文献综述/引用核查/回复审稿人）、6 类论文、5 种引用格式、双语摘要、LaTeX/DOCX/PDF 输出 |
 | `academic-pipeline` | https://github.com/Imbad0202/academic-research-skills | CC BY-NC 4.0，不随仓库分发（install-extra.ps1 拉取） | 从选题到定稿的端到端论文流水线编排（研究→写作→审稿→修订→定稿） |
 | `deep-research` | https://github.com/Imbad0202/academic-research-skills | CC BY-NC 4.0，不随仓库分发（install-extra.ps1 拉取） | 深度调研：把研究问题拆成可检索的子问题，多轮检索并综合成带出处的调研报告 |
@@ -91,4 +92,4 @@
 | `humanizer` | https://github.com/blader/humanizer | MIT | 英文去 AI 写作痕迹：句式节奏、具体化、删套话 |
 | `humanize-academic-writing` | https://github.com/momo2young/humanize-academic-writing | MIT | 学术文本去 AI 味（英文为主，含改写示例） |
 
-> 统计：82 个技能；入库 75 个（MIT 66 / Apache-2.0 4 / MulanPSL-2.0 1 / LGPL-3.0 1 / 原创 1，含重复计数以 LICENSES 为准），不入库 7 个。
+> 统计：83 个技能；入库 76 个（MIT 70 / Apache-2.0 2 / MulanPSL-2.0 1 / LGPL-3.0 1 / 原创 2，含重复计数以 LICENSES 为准），不入库 7 个。

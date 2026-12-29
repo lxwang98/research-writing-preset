@@ -193,30 +193,24 @@
                   headChars: 6000
                   tailChars: 1500
 
-          # ── 委派与工作流 ────────────────────────────────────────────────────────
+          # ── 委派工具 ────────────────────────────────────────────────────────────
           #
           # `subagents` 注册表与 spawn/fork 后端在宿主组合里（进程级单例，一个 provider 名
-          # 只能注册一次）。本预设只贡献委派工具。`workflows` 没有 Agent 之外的读者，
-          # 所以触及它的每一行共享同一个 entry-local realm。
+          # 只能注册一次）。本预设只贡献委派工具。
           - id: delegation
             name: cordis:group
             group: true
-            isolate:
-              workflowEngine: true
             config:
               - id: tool-subagent-control
                 name: '@deepseek-ai/dsh-tool-subagent-control'
-
-              - id: tool-subagent-list-agents
-                name: '@deepseek-ai/dsh-tool-subagent-control/list-agents'
 
               - id: tool-subagent
                 name: '@deepseek-ai/dsh-tool-subagent'
                 config:
                   provider: spawn
                   toolName: subagent
-                  modelSelectionSettings: true
-                  backgroundMode: continuable
+                  modelSelection: true
+                  modelDiscovery: true
 
               # Fork 继承父级历史（KV Cache 友好），用于"基于本对话继续做一件事"。
               - id: tool-subagent-fork
@@ -224,7 +218,6 @@
                 config:
                   provider: fork
                   toolName: subagent_fork
-                  backgroundMode: continuable
 
               - id: tool-subagent-codex
                 name: '@deepseek-ai/dsh-tool-subagent'
@@ -243,20 +236,6 @@
                   toolName: subagent_claude_code
                   enableRunInBackground: false
                   maxDepth: provider-managed
-
-              - id: workflow-ptc
-                name: '@deepseek-ai/dsh-workflow-ptc'
-                config:
-                  provider: spawn
-
-              - id: tool-workflow
-                name: '@deepseek-ai/dsh-tool-workflow'
-
-              - id: tool-ralph
-                name: '@deepseek-ai/dsh-tool-ralph'
-                config:
-                  subagentProvider: spawn
-                  maxRounds: 64
 
           # ── 其余面向模型的行 ────────────────────────────────────────────────────
 

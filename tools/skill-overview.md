@@ -5,7 +5,7 @@ description: 科研写作模式总览与路由。把「选题 → 文献检索 �
 
 # 科研写作总览（入口技能）
 
-本预设内置 80+ 个学术技能。不要一次全部加载：先在本技能里定位阶段，再只加载该阶段需要的那一两个技能（`skill` 工具），读完 `SKILL.md` 再动手。
+本预设内置 83 个学术技能。不要一次全部加载：先在本技能里定位阶段，再只加载该阶段需要的那一两个技能（`skill` 工具），读完 `SKILL.md` 再动手。
 
 ## 0. 三条铁律（高于任何技能的具体写法）
 
@@ -31,7 +31,7 @@ description: 科研写作模式总览与路由。把「选题 → 文献检索 �
 | PDF 解析 | 扫描件/公式/表格转 Markdown | `mineru-pdf` | `arxiv-paper-zh`（英文论文转中文） |
 | 综述写作 | 主题聚类、证据表、研究缺口 | `lit-review-writing-zh`、`literature-review-synthesis` | `review-article-architecture`、`systematic-review-screener`、`lit-review-section-zh` |
 | 英文期刊写作 | 从大纲到成稿 | `academic-paper`、`academic-writing` | `nature-paper-workflow`、`paper-spine`、`scientific-writing-kdense`、`nature-scientific-writing`、`write-scientific-manuscript` |
-| 中文毕业论文 | 学校模板、章节、查重、AIGC | `chinese-thesis-workbench` | `thesis-writer-zh`、`humanities-thesis`、`dissertation-polisher-zh` |
+| 中文毕业论文 | 学校模板、章节、查重、AIGC | `chinese-thesis-workbench` | `thesis-format-cn`（中国 985/211 高校博士格式官方证据查询）、`thesis-writer-zh`、`humanities-thesis`、`dissertation-polisher-zh` |
 | 语言打磨 | 去冗余、去 AI 味、统一术语 | `nature-prose-style`、`anti-defensive-writing` | `paper-polish-sentence-bank`、`humanizer`、`humanize-academic-writing`、`deai-academic-zh` |
 | 引用格式 | GB/T 7714、APA、BibTeX | `chinese-reference-formatter`、`apa-referencing` | `fetch-bib`、`wenxian`、`citation-management`、`venue-templates` |
 | 引用核验 | 查假引用、缺 DOI、BibTeX 冲突 | `citation-verifier`、`claim-source-verification` | `reference-audit-guide`、`fetch-bib` |
@@ -56,12 +56,13 @@ description: 科研写作模式总览与路由。把「选题 → 文献检索 �
 
 ## 3. 中文毕业论文主线（本科/硕士/博士）
 
-1. **对齐模板**：先要学校模板（`.docx`/`.doc`）、任务书、开题报告、格式规范；`chinese-thesis-workbench` 会把它们解析成 `paper-context/` 状态（章节字数、图表编号、参考文献样式）。
-2. **开题**：`lit-search-strategy-zh` 定检索式 → `lit-review-writing-zh` 写文献综述 → `hypothesis-generation` 明确研究问题与假设。
-3. **正文**：`chinese-thesis-workbench` 按章节推进（绪论/相关工作/方法/实验/结论），每章先给提纲再扩写；`thesis-writer-zh` 提供工科/社科的行文范式。
-4. **参考文献**：`chinese-reference-formatter` 统一 GB/T 7714-2015；中文文献用中文标点、英文文献保留原文；每条都要有出处。
-5. **降重与去 AIGC**：`deai-academic-zh`（保原意、零编造）→ 自查重复率；不要为了降重改掉事实。
-6. **交付前**：目录/图表目录/页码/页眉、图表编号连续、公式编号、附录、致谢；导出 docx 并按学校模板核对字号行距。
+1. **查学校格式证据**：目标是中国 985/211 高校的**博士**毕业论文时，先加载 `thesis-format-cn`，按 `SKILL.md` 查询并记录该校的核验状态、官方来源和缺口。`official-current`/`official-historical` 才可引用已核实字段（历史版须提醒确认最新版）；`official-page-only` 或 `not-publicly-verified` 的未核实字段不得编造或套用其他学校。需要程序化查询时运行该技能的 `scripts/thesis_format.py --school "学校全称"`。
+2. **对齐模板**：先要学校官方模板（`.docx`/`.doc`）、任务书、开题报告、格式规范；学校/学院有最新官方模板时以它为准。`chinese-thesis-workbench` 会把它们解析成 `paper-context/` 状态（章节字数、图表编号、参考文献样式）。
+3. **开题**：`lit-search-strategy-zh` 定检索式 → `lit-review-writing-zh` 写文献综述 → `hypothesis-generation` 明确研究问题与假设。
+4. **正文**：`chinese-thesis-workbench` 按章节推进（绪论/相关工作/方法/实验/结论），每章先给提纲再扩写；`thesis-writer-zh` 提供工科/社科的行文范式。
+5. **参考文献**：`chinese-reference-formatter` 统一 GB/T 7714-2015；中文文献用中文标点、英文文献保留原文；每条都要有出处。若学校官方规定另有参考文献体例，以学校现行文件为准。
+6. **降重与去 AIGC**：`deai-academic-zh`（保原意、零编造）→ 自查重复率；不要为了降重改掉事实。
+7. **交付前**：目录/图表目录/页码/页眉、图表编号连续、公式编号、附录、致谢；导出 docx 并按学校官方模板与 `thesis-format-cn` 已核实字段核对字号行距，未核实项在交付说明中列明。
 
 中文论文默认用**书面语、少形容词、每段一个论点、标题层级统一（一、/（一）/1.）**；不要中英混排时随意加空格。
 
@@ -121,6 +122,7 @@ description: 科研写作模式总览与路由。把「选题 → 文献检索 �
 - [ ] 没有 `[待核实]` 残留，或已在交付说明里列明
 - [ ] 数字、图表、统计量与原始数据一致
 - [ ] 章节字数/格式符合学校或期刊要求
+- [ ] 国内 985/211 高校博士论文若查过 `thesis-format-cn`：已核对适用学校/日期/学院与核验状态，未核实字段未被当作学校硬性规定
 - [ ] 术语全文一致（同一概念只用一种译法）
 - [ ] 摘要/结论里的每条主张都有正文证据支撑
 - [ ] `numeral_lint.py` 无 error：没有 `〇`/`○`/全角数字，纪年体例未混用

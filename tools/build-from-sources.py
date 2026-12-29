@@ -14,6 +14,7 @@ import os
 import re
 import shutil
 import sys
+import tempfile
 from pathlib import Path
 
 import yaml
@@ -278,6 +279,13 @@ def main() -> int:
     if not SRC.is_dir():
         print(f"missing source root: {SRC}")
         return 2
+    # thesis-format-cn 是本仓库原创技能，不在第三方技能清单 M 里。重建前面
+    # 先暂存它，等所有上游技能复制完再放回；否则一次全量构建会把它永久删掉。
+    thesis_backup = None
+    thesis_original = SKILLS_DIR / "thesis-format-cn"
+    if thesis_original.is_dir():
+        thesis_backup = Path(tempfile.mkdtemp(prefix="research-writing-thesis-")) / "thesis-format-cn"
+        shutil.copytree(thesis_original, thesis_backup)
     if SKILLS_DIR.exists():
         shutil.rmtree(SKILLS_DIR)
     SKILLS_DIR.mkdir(parents=True, exist_ok=True)
@@ -322,6 +330,13 @@ def main() -> int:
         else:
             problems.append("MISSING tools/overview-files（入口技能的 references/scripts 会丢）")
         rows.insert(0, ("research-writing-overview", "(self)", "总览与路由：把科研全流程映射到本预设的具体技能，并给出反编造引用规则", "assets/skill-overview.md"))
+
+    if thesis_backup is not None:
+        shutil.copytree(thesis_backup, SKILLS_DIR / "thesis-format-cn")
+        shutil.rmtree(thesis_backup.parent, ignore_errors=True)
+        rows.append(("thesis-format-cn", "(self)",
+                     "中国 985/211 高校博士论文写作格式的官方证据库与查询脚本（覆盖116所口径；逐校标注核验状态、来源和缺口）",
+                     "assets/thesis-format-cn/SKILL.md"))
 
     # 许可证与来源
     lic_dir = OUT / "presets" / PRESET_ID / "LICENSES"

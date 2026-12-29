@@ -1,8 +1,8 @@
 {
   "name": "@local/dsh-preset-research-writing",
-  "version": "1.3.3",
+  "version": "1.4.0",
   "private": true,
-  "description": "科研写作模式 — DSH agent preset for the full research-writing pipeline (topic → search → reading → review → writing → citation → submission → peer review). 75 academic skills are bundled (82 in total once install-extra.ps1 fetches the 7 license-gated extras). 1.3.0 adds thesis/midterm-report DOCX rules: form-style layout, >=10-15 original-literature figures in the background chapter with license verification, progress-overview and milestone tables, and key-based automatic figure/table renumbering. 1.3.3 adds a consolidated writing-requirements reference and an existing-DOCX revision workflow (audit styles/TOC, edit only the agreed text, check numbers and citations, refill static TOC page numbers with docx_static_toc.py, flag orphan headings).",
+  "description": "科研写作模式 — DSH agent preset for the full research-writing pipeline (topic → search → reading → review → writing → citation → submission → peer review). 76 academic skills are bundled (83 in total once install-extra.ps1 fetches the 7 license-gated extras). 1.4.0 adds the original thesis-format-cn skill: a sourced, evidence-graded format database covering 116 Chinese 985/211 doctoral programs, with per-school verification status, official links, gaps and a query script; the preset front door routes Chinese doctoral theses through it instead of inventing school rules.",
   "keywords": [
     "dsh",
     "deepseek-harness",
@@ -20,6 +20,10 @@
     "url": "git+https://github.com/lxwang98/research-writing-preset.git"
   },
   "homepage": "https://github.com/lxwang98/research-writing-preset#readme",
+  "scripts": {
+    "build:thesis": "python tools/build-thesis-format-library.py",
+    "test": "python -m unittest discover -s tests -v"
+  },
   "type": "module",
   "main": "lib/index.js",
   "exports": {

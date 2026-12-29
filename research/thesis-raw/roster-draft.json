@@ -1,0 +1,978 @@
+[
+  {
+    "id": "cn-001",
+    "name": "北京大学",
+    "tier": [
+      "985",
+      "211"
+    ],
+    "branch": false
+  },
+  {
+    "id": "cn-002",
+    "name": "中国人民大学",
+    "tier": [
+      "985",
+      "211"
+    ],
+    "branch": false
+  },
+  {
+    "id": "cn-003",
+    "name": "清华大学",
+    "tier": [
+      "985",
+      "211"
+    ],
+    "branch": false
+  },
+  {
+    "id": "cn-004",
+    "name": "北京交通大学",
+    "tier": [
+      "211"
+    ],
+    "branch": false
+  },
+  {
+    "id": "cn-005",
+    "name": "北京工业大学",
+    "tier": [
+      "211"
+    ],
+    "branch": false
+  },
+  {
+    "id": "cn-006",
+    "name": "北京航空航天大学",
+    "tier": [
+      "985",
+      "211"
+    ],
+    "branch": false
+  },
+  {
+    "id": "cn-007",
+    "name": "北京理工大学",
+    "tier": [
+      "985",
+      "211"
+    ],
+    "branch": false
+  },
+  {
+    "id": "cn-008",
+    "name": "北京科技大学",
+    "tier": [
+      "211"
+    ],
+    "branch": false
+  },
+  {
+    "id": "cn-009",
+    "name": "北京化工大学",
+    "tier": [
+      "211"
+    ],
+    "branch": false
+  },
+  {
+    "id": "cn-010",
+    "name": "北京邮电大学",
+    "tier": [
+      "211"
+    ],
+    "branch": false
+  },
+  {
+    "id": "cn-011",
+    "name": "中国农业大学",
+    "tier": [
+      "985",
+      "211"
+    ],
+    "branch": false
+  },
+  {
+    "id": "cn-012",
+    "name": "北京林业大学",
+    "tier": [
+      "211"
+    ],
+    "branch": false
+  },
+  {
+    "id": "cn-013",
+    "name": "北京中医药大学",
+    "tier": [
+      "211"
+    ],
+    "branch": false
+  },
+  {
+    "id": "cn-014",
+    "name": "北京师范大学",
+    "tier": [
+      "985",
+      "211"
+    ],
+    "branch": false
+  },
+  {
+    "id": "cn-015",
+    "name": "北京外国语大学",
+    "tier": [
+      "211"
+    ],
+    "branch": false
+  },
+  {
+    "id": "cn-016",
+    "name": "中国传媒大学",
+    "tier": [
+      "211"
+    ],
+    "branch": false
+  },
+  {
+    "id": "cn-017",
+    "name": "中央财经大学",
+    "tier": [
+      "211"
+    ],
+    "branch": false
+  },
+  {
+    "id": "cn-018",
+    "name": "对外经济贸易大学",
+    "tier": [
+      "211"
+    ],
+    "branch": false
+  },
+  {
+    "id": "cn-019",
+    "name": "北京体育大学",
+    "tier": [
+      "211"
+    ],
+    "branch": false
+  },
+  {
+    "id": "cn-020",
+    "name": "中央音乐学院",
+    "tier": [
+      "211"
+    ],
+    "branch": false
+  },
+  {
+    "id": "cn-021",
+    "name": "中央民族大学",
+    "tier": [
+      "985",
+      "211"
+    ],
+    "branch": false
+  },
+  {
+    "id": "cn-022",
+    "name": "中国政法大学",
+    "tier": [
+      "211"
+    ],
+    "branch": false
+  },
+  {
+    "id": "cn-023",
+    "name": "华北电力大学",
+    "tier": [
+      "211"
+    ],
+    "branch": false
+  },
+  {
+    "id": "cn-024",
+    "name": "华北电力大学（保定）",
+    "tier": [
+      "211"
+    ],
+    "branch": true
+  },
+  {
+    "id": "cn-025",
+    "name": "南开大学",
+    "tier": [
+      "985",
+      "211"
+    ],
+    "branch": false
+  },
+  {
+    "id": "cn-026",
+    "name": "天津大学",
+    "tier": [
+      "985",
+      "211"
+    ],
+    "branch": false
+  },
+  {
+    "id": "cn-027",
+    "name": "天津医科大学",
+    "tier": [
+      "211"
+    ],
+    "branch": false
+  },
+  {
+    "id": "cn-028",
+    "name": "河北工业大学",
+    "tier": [
+      "211"
+    ],
+    "branch": false
+  },
+  {
+    "id": "cn-029",
+    "name": "太原理工大学",
+    "tier": [
+      "211"
+    ],
+    "branch": false
+  },
+  {
+    "id": "cn-030",
+    "name": "内蒙古大学",
+    "tier": [
+      "211"
+    ],
+    "branch": false
+  },
+  {
+    "id": "cn-031",
+    "name": "辽宁大学",
+    "tier": [
+      "211"
+    ],
+    "branch": false
+  },
+  {
+    "id": "cn-032",
+    "name": "大连理工大学",
+    "tier": [
+      "985",
+      "211"
+    ],
+    "branch": false
+  },
+  {
+    "id": "cn-033",
+    "name": "东北大学",
+    "tier": [
+      "985",
+      "211"
+    ],
+    "branch": false
+  },
+  {
+    "id": "cn-034",
+    "name": "大连海事大学",
+    "tier": [
+      "211"
+    ],
+    "branch": false
+  },
+  {
+    "id": "cn-035",
+    "name": "吉林大学",
+    "tier": [
+      "985",
+      "211"
+    ],
+    "branch": false
+  },
+  {
+    "id": "cn-036",
+    "name": "延边大学",
+    "tier": [
+      "211"
+    ],
+    "branch": false
+  },
+  {
+    "id": "cn-037",
+    "name": "东北师范大学",
+    "tier": [
+      "211"
+    ],
+    "branch": false
+  },
+  {
+    "id": "cn-038",
+    "name": "哈尔滨工业大学",
+    "tier": [
+      "985",
+      "211"
+    ],
+    "branch": false
+  },
+  {
+    "id": "cn-039",
+    "name": "哈尔滨工程大学",
+    "tier": [
+      "211"
+    ],
+    "branch": false
+  },
+  {
+    "id": "cn-040",
+    "name": "东北农业大学",
+    "tier": [
+      "211"
+    ],
+    "branch": false
+  },
+  {
+    "id": "cn-041",
+    "name": "东北林业大学",
+    "tier": [
+      "211"
+    ],
+    "branch": false
+  },
+  {
+    "id": "cn-042",
+    "name": "复旦大学",
+    "tier": [
+      "985",
+      "211"
+    ],
+    "branch": false
+  },
+  {
+    "id": "cn-043",
+    "name": "同济大学",
+    "tier": [
+      "985",
+      "211"
+    ],
+    "branch": false
+  },
+  {
+    "id": "cn-044",
+    "name": "上海交通大学",
+    "tier": [
+      "985",
+      "211"
+    ],
+    "branch": false
+  },
+  {
+    "id": "cn-045",
+    "name": "华东理工大学",
+    "tier": [
+      "211"
+    ],
+    "branch": false
+  },
+  {
+    "id": "cn-046",
+    "name": "东华大学",
+    "tier": [
+      "211"
+    ],
+    "branch": false
+  },
+  {
+    "id": "cn-047",
+    "name": "华东师范大学",
+    "tier": [
+      "985",
+      "211"
+    ],
+    "branch": false
+  },
+  {
+    "id": "cn-048",
+    "name": "上海外国语大学",
+    "tier": [
+      "211"
+    ],
+    "branch": false
+  },
+  {
+    "id": "cn-049",
+    "name": "上海财经大学",
+    "tier": [
+      "211"
+    ],
+    "branch": false
+  },
+  {
+    "id": "cn-050",
+    "name": "上海大学",
+    "tier": [
+      "211"
+    ],
+    "branch": false
+  },
+  {
+    "id": "cn-051",
+    "name": "海军军医大学",
+    "tier": [
+      "211"
+    ],
+    "branch": false,
+    "former_names": [
+      "第二军医大学"
+    ]
+  },
+  {
+    "id": "cn-052",
+    "name": "南京大学",
+    "tier": [
+      "985",
+      "211"
+    ],
+    "branch": false
+  },
+  {
+    "id": "cn-053",
+    "name": "苏州大学",
+    "tier": [
+      "211"
+    ],
+    "branch": false
+  },
+  {
+    "id": "cn-054",
+    "name": "东南大学",
+    "tier": [
+      "985",
+      "211"
+    ],
+    "branch": false
+  },
+  {
+    "id": "cn-055",
+    "name": "南京航空航天大学",
+    "tier": [
+      "211"
+    ],
+    "branch": false
+  },
+  {
+    "id": "cn-056",
+    "name": "南京理工大学",
+    "tier": [
+      "211"
+    ],
+    "branch": false
+  },
+  {
+    "id": "cn-057",
+    "name": "中国矿业大学",
+    "tier": [
+      "211"
+    ],
+    "branch": false
+  },
+  {
+    "id": "cn-058",
+    "name": "中国矿业大学（北京）",
+    "tier": [
+      "211"
+    ],
+    "branch": true
+  },
+  {
+    "id": "cn-059",
+    "name": "河海大学",
+    "tier": [
+      "211"
+    ],
+    "branch": false
+  },
+  {
+    "id": "cn-060",
+    "name": "江南大学",
+    "tier": [
+      "211"
+    ],
+    "branch": false
+  },
+  {
+    "id": "cn-061",
+    "name": "南京农业大学",
+    "tier": [
+      "211"
+    ],
+    "branch": false
+  },
+  {
+    "id": "cn-062",
+    "name": "中国药科大学",
+    "tier": [
+      "211"
+    ],
+    "branch": false
+  },
+  {
+    "id": "cn-063",
+    "name": "南京师范大学",
+    "tier": [
+      "211"
+    ],
+    "branch": false
+  },
+  {
+    "id": "cn-064",
+    "name": "浙江大学",
+    "tier": [
+      "985",
+      "211"
+    ],
+    "branch": false
+  },
+  {
+    "id": "cn-065",
+    "name": "安徽大学",
+    "tier": [
+      "211"
+    ],
+    "branch": false
+  },
+  {
+    "id": "cn-066",
+    "name": "中国科学技术大学",
+    "tier": [
+      "985",
+      "211"
+    ],
+    "branch": false
+  },
+  {
+    "id": "cn-067",
+    "name": "合肥工业大学",
+    "tier": [
+      "211"
+    ],
+    "branch": false
+  },
+  {
+    "id": "cn-068",
+    "name": "厦门大学",
+    "tier": [
+      "985",
+      "211"
+    ],
+    "branch": false
+  },
+  {
+    "id": "cn-069",
+    "name": "福州大学",
+    "tier": [
+      "211"
+    ],
+    "branch": false
+  },
+  {
+    "id": "cn-070",
+    "name": "南昌大学",
+    "tier": [
+      "211"
+    ],
+    "branch": false
+  },
+  {
+    "id": "cn-071",
+    "name": "山东大学",
+    "tier": [
+      "985",
+      "211"
+    ],
+    "branch": false
+  },
+  {
+    "id": "cn-072",
+    "name": "中国海洋大学",
+    "tier": [
+      "985",
+      "211"
+    ],
+    "branch": false
+  },
+  {
+    "id": "cn-073",
+    "name": "中国石油大学（北京）",
+    "tier": [
+      "211"
+    ],
+    "branch": true
+  },
+  {
+    "id": "cn-074",
+    "name": "中国石油大学（华东）",
+    "tier": [
+      "211"
+    ],
+    "branch": true
+  },
+  {
+    "id": "cn-075",
+    "name": "郑州大学",
+    "tier": [
+      "211"
+    ],
+    "branch": false
+  },
+  {
+    "id": "cn-076",
+    "name": "武汉大学",
+    "tier": [
+      "985",
+      "211"
+    ],
+    "branch": false
+  },
+  {
+    "id": "cn-077",
+    "name": "华中科技大学",
+    "tier": [
+      "985",
+      "211"
+    ],
+    "branch": false
+  },
+  {
+    "id": "cn-078",
+    "name": "中国地质大学（北京）",
+    "tier": [
+      "211"
+    ],
+    "branch": true
+  },
+  {
+    "id": "cn-079",
+    "name": "中国地质大学（武汉）",
+    "tier": [
+      "211"
+    ],
+    "branch": true
+  },
+  {
+    "id": "cn-080",
+    "name": "武汉理工大学",
+    "tier": [
+      "211"
+    ],
+    "branch": false
+  },
+  {
+    "id": "cn-081",
+    "name": "华中农业大学",
+    "tier": [
+      "211"
+    ],
+    "branch": false
+  },
+  {
+    "id": "cn-082",
+    "name": "华中师范大学",
+    "tier": [
+      "211"
+    ],
+    "branch": false
+  },
+  {
+    "id": "cn-083",
+    "name": "中南财经政法大学",
+    "tier": [
+      "211"
+    ],
+    "branch": false
+  },
+  {
+    "id": "cn-084",
+    "name": "湖南大学",
+    "tier": [
+      "985",
+      "211"
+    ],
+    "branch": false
+  },
+  {
+    "id": "cn-085",
+    "name": "中南大学",
+    "tier": [
+      "985",
+      "211"
+    ],
+    "branch": false
+  },
+  {
+    "id": "cn-086",
+    "name": "湖南师范大学",
+    "tier": [
+      "211"
+    ],
+    "branch": false
+  },
+  {
+    "id": "cn-087",
+    "name": "国防科技大学",
+    "tier": [
+      "985",
+      "211"
+    ],
+    "branch": false,
+    "former_names": [
+      "国防科学技术大学"
+    ]
+  },
+  {
+    "id": "cn-088",
+    "name": "中山大学",
+    "tier": [
+      "985",
+      "211"
+    ],
+    "branch": false
+  },
+  {
+    "id": "cn-089",
+    "name": "暨南大学",
+    "tier": [
+      "211"
+    ],
+    "branch": false
+  },
+  {
+    "id": "cn-090",
+    "name": "华南理工大学",
+    "tier": [
+      "985",
+      "211"
+    ],
+    "branch": false
+  },
+  {
+    "id": "cn-091",
+    "name": "华南师范大学",
+    "tier": [
+      "211"
+    ],
+    "branch": false
+  },
+  {
+    "id": "cn-092",
+    "name": "广西大学",
+    "tier": [
+      "211"
+    ],
+    "branch": false
+  },
+  {
+    "id": "cn-093",
+    "name": "海南大学",
+    "tier": [
+      "211"
+    ],
+    "branch": false
+  },
+  {
+    "id": "cn-094",
+    "name": "四川大学",
+    "tier": [
+      "985",
+      "211"
+    ],
+    "branch": false
+  },
+  {
+    "id": "cn-095",
+    "name": "西南交通大学",
+    "tier": [
+      "211"
+    ],
+    "branch": false
+  },
+  {
+    "id": "cn-096",
+    "name": "电子科技大学",
+    "tier": [
+      "985",
+      "211"
+    ],
+    "branch": false
+  },
+  {
+    "id": "cn-097",
+    "name": "四川农业大学",
+    "tier": [
+      "211"
+    ],
+    "branch": false
+  },
+  {
+    "id": "cn-098",
+    "name": "西南财经大学",
+    "tier": [
+      "211"
+    ],
+    "branch": false
+  },
+  {
+    "id": "cn-099",
+    "name": "重庆大学",
+    "tier": [
+      "985",
+      "211"
+    ],
+    "branch": false
+  },
+  {
+    "id": "cn-100",
+    "name": "西南大学",
+    "tier": [
+      "211"
+    ],
+    "branch": false
+  },
+  {
+    "id": "cn-101",
+    "name": "贵州大学",
+    "tier": [
+      "211"
+    ],
+    "branch": false
+  },
+  {
+    "id": "cn-102",
+    "name": "云南大学",
+    "tier": [
+      "211"
+    ],
+    "branch": false
+  },
+  {
+    "id": "cn-103",
+    "name": "西藏大学",
+    "tier": [
+      "211"
+    ],
+    "branch": false
+  },
+  {
+    "id": "cn-104",
+    "name": "西北大学",
+    "tier": [
+      "211"
+    ],
+    "branch": false
+  },
+  {
+    "id": "cn-105",
+    "name": "西安交通大学",
+    "tier": [
+      "985",
+      "211"
+    ],
+    "branch": false
+  },
+  {
+    "id": "cn-106",
+    "name": "西北工业大学",
+    "tier": [
+      "985",
+      "211"
+    ],
+    "branch": false
+  },
+  {
+    "id": "cn-107",
+    "name": "西安电子科技大学",
+    "tier": [
+      "211"
+    ],
+    "branch": false
+  },
+  {
+    "id": "cn-108",
+    "name": "长安大学",
+    "tier": [
+      "211"
+    ],
+    "branch": false
+  },
+  {
+    "id": "cn-109",
+    "name": "西北农林科技大学",
+    "tier": [
+      "985",
+      "211"
+    ],
+    "branch": false
+  },
+  {
+    "id": "cn-110",
+    "name": "陕西师范大学",
+    "tier": [
+      "211"
+    ],
+    "branch": false
+  },
+  {
+    "id": "cn-111",
+    "name": "空军军医大学",
+    "tier": [
+      "211"
+    ],
+    "branch": false,
+    "former_names": [
+      "第四军医大学"
+    ]
+  },
+  {
+    "id": "cn-112",
+    "name": "兰州大学",
+    "tier": [
+      "985",
+      "211"
+    ],
+    "branch": false
+  },
+  {
+    "id": "cn-113",
+    "name": "青海大学",
+    "tier": [
+      "211"
+    ],
+    "branch": false
+  },
+  {
+    "id": "cn-114",
+    "name": "宁夏大学",
+    "tier": [
+      "211"
+    ],
+    "branch": false
+  },
+  {
+    "id": "cn-115",
+    "name": "新疆大学",
+    "tier": [
+      "211"
+    ],
+    "branch": false
+  },
+  {
+    "id": "cn-116",
+    "name": "石河子大学",
+    "tier": [
+      "211"
+    ],
+    "branch": false
+  }
+]
